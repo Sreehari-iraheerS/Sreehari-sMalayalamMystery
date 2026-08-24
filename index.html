@@ -1,42 +1,44 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ശ്രീഹരിയുടെ സിനിമ മിസ്റ്ററി (Vintage Malayalam Cinema)</title>
+  <title>Sreehari's Cinema Mystery</title>
   
-  <!-- Vintage Google Fonts -->
+  <!-- Vintage Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@600;800&family=Cinzel:wght@700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 
-  <!-- PeerJS for Direct P2P Multiplayer -->
+  <!-- PeerJS for Direct Multiplayer -->
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 
   <style>
     :root {
-      --vintage-bg: #1c1611;
-      --paper-bg: #f4ecd8;
-      --card-bg: #2a2018;
+      --vintage-bg: #140f0b;
+      --card-bg: #241a12;
+      --paper-bg: #f5eedb;
       --gold-accent: #d4a359;
-      --gold-bright: #f3c77c;
-      --crimson: #8b2626;
-      --ink: #221a15;
-      --text-gold: #f8e8cb;
-      --text-muted: #bfa58a;
-      --border-vintage: #5c4531;
+      --gold-bright: #f5cf87;
+      --crimson: #8f2828;
+      --ink: #1f1712;
+      --text-gold: #f7ebd4;
+      --text-muted: #b89f84;
+      --border-vintage: #543d2b;
     }
     * { 
       box-sizing: border-box; 
       margin: 0; 
       padding: 0; 
-      font-family: 'Anek Malayalam', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, serif; 
+      font-family: 'Montserrat', sans-serif; 
+    }
+    .ml-text {
+      font-family: 'Anek Malayalam', sans-serif;
     }
     body { 
       background-color: var(--vintage-bg); 
-      background-image: radial-gradient(#2d221a 1px, transparent 1px), radial-gradient(#2d221a 1px, var(--vintage-bg) 1px);
+      background-image: radial-gradient(#261a12 1px, transparent 1px), radial-gradient(#261a12 1px, var(--vintage-bg) 1px);
       background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
       color: var(--text-gold); 
       display: flex; 
       justify-content: center; 
@@ -51,7 +53,7 @@
       border-radius: 12px; 
       padding: 24px; 
       border: 3px double var(--gold-accent);
-      box-shadow: 0 0 30px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,0,0,0.5); 
+      box-shadow: 0 0 30px rgba(0,0,0,0.85); 
       position: relative;
     }
     .vintage-header {
@@ -62,79 +64,76 @@
     }
     h1 { 
       color: var(--gold-bright); 
-      font-size: 1.45rem; 
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+      font-size: 1.4rem; 
       letter-spacing: 1px;
+      font-family: 'Cinzel', serif;
     }
     p.subtitle { 
       color: var(--text-muted); 
-      font-size: 0.88rem; 
+      font-size: 0.82rem; 
       margin-top: 4px;
     }
     .screen { display: none; }
     .active { display: block; }
-    input, button { 
+    input, select, button { 
       width: 100%; 
       padding: 12px; 
       border-radius: 6px; 
       margin-bottom: 12px; 
-      font-size: 1rem; 
+      font-size: 0.95rem; 
     }
-    input { 
-      background: #15100c; 
+    input, select { 
+      background: #120c08; 
       color: var(--gold-bright); 
       border: 1px solid var(--border-vintage);
     }
-    input:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--gold-accent);
     }
     button { 
       background: linear-gradient(180deg, #d4a359 0%, #9e6f2d 100%); 
-      color: #1a120b; 
+      color: #140d07; 
       font-weight: 800; 
       border: 1px solid #ffe09e; 
       cursor: pointer; 
       transition: all 0.2s; 
-      text-shadow: 0 1px 0 rgba(255,255,255,0.3);
     }
     button:hover { 
       background: linear-gradient(180deg, #f3c77c 0%, #b88339 100%);
       transform: translateY(-1px);
     }
     button.secondary { 
-      background: #3e2f24; 
+      background: #38281d; 
       color: var(--gold-bright); 
       border: 1px solid var(--border-vintage);
-      text-shadow: none;
     }
     button.secondary:hover {
-      background: #503d2e;
+      background: #4a3628;
     }
     button.danger { 
       background: linear-gradient(180deg, #a83232 0%, #681919 100%); 
       color: #fff; 
       border: 1px solid #d45959;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
     }
     button.skip-btn {
-      background: #4a3828;
+      background: #443122;
       color: #ebd1aa;
       border: 1px dashed var(--gold-accent);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 8px 12px;
     }
     .player-tag { 
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #18120d; 
+      background: #140d07; 
       color: var(--gold-bright);
       border: 1px solid var(--border-vintage);
       padding: 6px 12px; 
       border-radius: 4px; 
       margin: 4px; 
-      font-size: 0.9rem; 
+      font-size: 0.88rem; 
     }
     .player-tag .remove {
       color: #ff6b6b;
@@ -149,7 +148,7 @@
       padding: 20px; 
       text-align: center; 
       margin: 16px 0; 
-      box-shadow: inset 0 0 15px rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.5);
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.15);
     }
     .card-secret { 
       font-size: 1.45rem; 
@@ -158,12 +157,12 @@
       margin: 10px 0; 
       border-top: 1px solid #d4c5ab;
       border-bottom: 1px solid #d4c5ab;
-      padding: 6px 0;
+      padding: 8px 0;
     }
     .chat-box { 
-      max-height: 220px; 
+      max-height: 200px; 
       overflow-y: auto; 
-      background: #16100c; 
+      background: #120c08; 
       border: 1px solid var(--border-vintage);
       border-radius: 6px; 
       padding: 10px; 
@@ -172,10 +171,10 @@
     .chat-msg { 
       margin-bottom: 8px; 
       padding: 8px; 
-      background: #251b14; 
+      background: #211710; 
       border-left: 3px solid var(--gold-accent);
       border-radius: 4px; 
-      font-size: 0.9rem; 
+      font-size: 0.88rem; 
       color: var(--text-gold);
     }
     .chat-msg span { 
@@ -187,12 +186,22 @@
       font-weight: bold; 
       text-align: center; 
       color: #ff6b6b; 
-      margin-bottom: 16px; 
+      margin-bottom: 12px; 
       font-family: 'Cinzel', serif;
+    }
+    .turn-timer-badge {
+      display: inline-block;
+      background: #471c1c;
+      color: #ff9e9e;
+      border: 1px solid #8b2626;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
     }
     .room-badge { 
       text-align: center; 
-      background: #3a2a1d; 
+      background: #332215; 
       color: var(--gold-bright);
       border: 1px solid var(--gold-accent);
       padding: 6px; 
@@ -203,7 +212,7 @@
       font-family: 'Cinzel', serif;
     }
     .mode-card {
-      background: #221811;
+      background: #1f150e;
       border: 1px solid var(--border-vintage);
       padding: 16px;
       border-radius: 8px;
@@ -214,7 +223,7 @@
     }
     .mode-card:hover {
       border-color: var(--gold-accent);
-      background: #2e2016;
+      background: #2b1d14;
     }
     .action-grid {
       display: grid;
@@ -231,418 +240,309 @@
   <!-- SCREEN 0: MODE SELECTION -->
   <div id="screen-mode" class="screen active">
     <div class="vintage-header">
-      <h1>🎬 ശ്രീഹരിയുടെ സിനിമ മിസ്റ്ററി</h1>
-      <p class="subtitle">ഏത് രീതിയിലാണ് നിങ്ങൾ കളിക്കാൻ ആഗ്രഹിക്കുന്നത്?</p>
+      <h1>SREEHARI'S CINEMA MYSTERY</h1>
+      <p class="subtitle">Choose How You Want to Play</p>
     </div>
 
     <div class="mode-card" onclick="selectGameMode('OFFLINE')">
-      <h2 style="color: var(--gold-bright); font-size: 1.2rem; margin-bottom: 4px;">📱 പാസ്സ് ദി ഫോൺ (Pass the Phone)</h2>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">ഒരൊറ്റ ഫോൺ ഉപയോഗിച്ച് അടുത്തടുത്തിരുന്ന് കളിക്കാം</p>
+      <h2 style="color: var(--gold-bright); font-size: 1.15rem; margin-bottom: 4px;">📱 Pass the Phone (Single Device)</h2>
+      <p style="color: var(--text-muted); font-size: 0.82rem;">Play with friends in the same room on one phone</p>
     </div>
 
     <div class="mode-card" onclick="selectGameMode('ONLINE')">
-      <h2 style="color: var(--gold-bright); font-size: 1.2rem; margin-bottom: 4px;">🌐 ഓൺലൈൻ റൂം (Online Multiplayer)</h2>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">ഓരോരുത്തരും സ്വന്തം ഫോണിൽ റൂം കോഡ് നൽകി കളിക്കാം</p>
+      <h2 style="color: var(--gold-bright); font-size: 1.15rem; margin-bottom: 4px;">🌐 Online Multiplayer (Room Code)</h2>
+      <p style="color: var(--text-muted); font-size: 0.82rem;">Each player joins from their own phone anywhere</p>
     </div>
   </div>
 
   <!-- SCREEN 1A: OFFLINE SETUP -->
   <div id="screen-offline-setup" class="screen">
     <div class="vintage-header">
-      <h1>📱 പാസ്സ് ദി ഫോൺ</h1>
-      <p class="subtitle">കളിക്കാരുടെ പേരുകൾ ചേർക്കുക (കുറഞ്ഞത് 3 പേർ)</p>
+      <h1>PASS THE PHONE</h1>
+      <p class="subtitle">Add Players (Minimum 3)</p>
     </div>
+
+    <label style="font-size:0.85rem; color:var(--text-muted);">Choose Movie Category:</label>
+    <select id="offline-category-select">
+      <option value="MALAYALAM_HITS">Malayalam Superhits (മലയാളം)</option>
+      <option value="ENGLISH_HITS">English / Hollywood Hits</option>
+      <option value="ALL">Mixed (Malayalam & English)</option>
+    </select>
 
     <div style="display: flex; gap: 8px;">
-      <input type="text" id="offline-player-input" placeholder="പേര് നൽകുക..." onkeydown="if(event.key==='Enter') addOfflinePlayer()" />
+      <input type="text" id="offline-player-input" placeholder="Enter player name..." onkeydown="if(event.key==='Enter') addOfflinePlayer()" />
       <button style="width: auto; padding: 0 16px;" onclick="addOfflinePlayer()">Add</button>
     </div>
-    <div id="offline-player-list" style="min-height: 50px; margin-bottom: 16px;"></div>
+    <div id="offline-player-list" style="min-height: 45px; margin-bottom: 16px;"></div>
 
-    <button onclick="startOfflineGame()">🎲 കളി തുടങ്ങാം</button>
-    <button class="secondary" onclick="showScreen('screen-mode')">⬅️ തിരികെ പോകുക</button>
+    <button onclick="startOfflineGame()">🎲 Start Match</button>
+    <button class="secondary" onclick="showScreen('screen-mode')">⬅️ Back to Main Menu</button>
   </div>
 
   <!-- SCREEN 1B: ONLINE LOBBY -->
   <div id="screen-online-lobby" class="screen">
     <div class="vintage-header">
-      <h1>🌐 ഓൺലൈൻ മൾട്ടിപ്ലെയർ</h1>
-      <p class="subtitle">റൂം ഉണ്ടാക്കുകയോ നിലവിലുള്ള റൂമിൽ കയറുകയോ ചെയ്യുക</p>
+      <h1>ONLINE MULTIPLAYER</h1>
+      <p class="subtitle">Host a New Room or Join an Existing One</p>
     </div>
 
-    <label>നിങ്ങളുടെ പേര്:</label>
-    <input type="text" id="username-input" placeholder="ഉദാ: ശ്രീഹരി" />
+    <label style="font-size:0.85rem; color:var(--text-muted);">Your Name:</label>
+    <input type="text" id="username-input" placeholder="e.g., Sreehari" />
 
-    <button onclick="createRoom()">➕ പുതിയ റൂം ഉണ്ടാക്കുക</button>
+    <label style="font-size:0.85rem; color:var(--text-muted);">Movie Category (If Hosting):</label>
+    <select id="online-category-select">
+      <option value="MALAYALAM_HITS">Malayalam Superhits (മലയാളം)</option>
+      <option value="ENGLISH_HITS">English / Hollywood Hits</option>
+      <option value="ALL">Mixed (Malayalam & English)</option>
+    </select>
 
-    <div style="text-align: center; margin: 10px 0; color: var(--text-muted); font-size: 0.85rem;">— അല്ലെങ്കിൽ —</div>
+    <button onclick="createRoom()">➕ Create New Room</button>
 
-    <input type="text" id="roomcode-input" placeholder="റൂം കോഡ് നൽകുക (4 അക്ഷരം)" style="text-transform:uppercase;" />
-    <button class="secondary" onclick="joinRoom()">🚪 റൂമിൽ കയറുക</button>
-    <button class="skip-btn" style="width: 100%; margin-top: 4px;" onclick="showScreen('screen-mode')">⬅️ മോഡ് മാറ്റുക</button>
+    <div style="text-align: center; margin: 8px 0; color: var(--text-muted); font-size: 0.85rem;">— OR —</div>
+
+    <input type="text" id="roomcode-input" placeholder="Enter 4-Letter Room Code" style="text-transform:uppercase;" />
+    <button class="secondary" onclick="joinRoom()">🚪 Join Room</button>
+    <button class="skip-btn" style="width: 100%;" onclick="showScreen('screen-mode')">⬅️ Switch Mode</button>
   </div>
 
   <!-- SCREEN 2: ONLINE WAITING ROOM -->
   <div id="screen-waiting" class="screen">
     <div class="room-badge" id="display-room-code">ROOM: ----</div>
     <div class="vintage-header">
-      <h1>👥 പ്ലെയേഴ്സ് ലിസ്റ്റ്</h1>
-      <p class="subtitle">ഈ റൂം കോഡ് സുഹൃത്തുക്കൾക്ക് ഷെയർ ചെയ്യൂ!</p>
+      <h1>ROOM LOBBY</h1>
+      <p class="subtitle">Share this room code with friends!</p>
     </div>
 
-    <label>കളിക്കാർ (<span id="player-count">0</span>):</label>
-    <div id="lobby-player-list" style="min-height: 50px; margin-bottom: 20px;"></div>
+    <label style="font-size:0.85rem; color:var(--text-muted);">Joined Players (<span id="player-count">0</span>):</label>
+    <div id="lobby-player-list" style="min-height: 45px; margin-bottom: 20px;"></div>
 
-    <button id="start-game-btn" style="display: none;" onclick="hostStartGame()">🎲 കളി തുടങ്ങാം (ഹോസ്റ്റ് മാത്രം)</button>
+    <button id="start-game-btn" style="display: none;" onclick="hostStartGame()">🎲 Start Match (Host Only)</button>
   </div>
 
   <!-- SCREEN 3: SECRET ROLE REVEAL -->
   <div id="screen-reveal" class="screen">
     <div class="room-badge" id="reveal-room-code" style="display:none;"></div>
     <div class="vintage-header">
-      <h1>🤫 രഹസ്യ കാർഡ്</h1>
-      <p class="subtitle" id="reveal-pass-instruction">ഫോൺ അടുത്ത ആൾക്ക് കൈമാറുക</p>
+      <h1>SECRET IDENTITY</h1>
+      <p class="subtitle" id="reveal-pass-instruction">Keep your screen hidden!</p>
     </div>
 
-    <!-- Pass the Phone Privacy Blocker -->
+    <!-- Pass the Phone Privacy Gate -->
     <div id="offline-privacy-box" style="display:none; text-align:center; padding: 20px 0;">
-      <p style="color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 12px;">ഫോൺ <span id="offline-target-player" style="color:#ff6b6b; font-weight:bold;"></span>-ന് നൽകുക</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px;">മറ്റാരും നോക്കുന്നില്ലെന്ന് ഉറപ്പുവരുത്തുക!</p>
-      <button onclick="offlineRevealCard()">എന്റെ കാർഡ് കാണിക്കുക</button>
+      <p style="color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 8px;">Hand phone to <span id="offline-target-player" style="color:#ff6b6b; font-weight:bold;"></span></p>
+      <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 16px;">Make sure no one else is looking at the screen!</p>
+      <button onclick="offlineRevealCard()">Show My Secret Card</button>
     </div>
 
-    <!-- The Secret Card Content -->
+    <!-- Secret Card Body -->
     <div id="card-content-wrapper">
       <div class="card-box">
-        <p id="role-title" style="color: #6b4c2b; font-weight: bold;"></p>
+        <p id="role-title" style="color: #6b4c2b; font-weight: bold; font-size: 0.9rem;"></p>
         <div id="role-secret" class="card-secret"></div>
-        <p id="role-desc" style="font-size: 0.85rem; color: #4a3828;"></p>
+        <p id="role-desc" style="font-size: 0.95rem; color: #3d2b1c; line-height: 1.4;"></p>
       </div>
 
-      <!-- Skip Movie (If Innocent doesn't know it) -->
-      <button id="skip-movie-btn" class="skip-btn" onclick="requestMovieChange()">🔄 സിനിമ അറിയില്ലേ? (Skip Movie)</button>
+      <!-- Skip Movie if innocent doesn't know it -->
+      <button id="skip-movie-btn" class="skip-btn" onclick="requestMovieChange()">🔄 Don't know this movie? (Pick New)</button>
 
-      <button id="ready-btn" onclick="handleReadyAction()">മനസ്സിലായി (അടുത്ത ആൾക്ക് നൽകുക)</button>
-      <p id="waiting-ready-msg" style="text-align: center; color: var(--gold-bright); display:none; margin-top: 10px;">മറ്റുള്ള കളിക്കാർക്കായി കാത്തിരിക്കുന്നു...</p>
+      <button id="ready-btn" onclick="handleReadyAction()">Understood</button>
+      <p id="waiting-ready-msg" style="text-align: center; color: var(--gold-bright); display:none; margin-top: 10px; font-size:0.9rem;">Waiting for other players...</p>
     </div>
   </div>
 
   <!-- SCREEN 4: 3-ROUND DISCUSSION -->
   <div id="screen-chat" class="screen">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-      <h1 style="font-size: 1.2rem;">💬 ക്ലൂ റൗണ്ട്</h1>
-      <span style="background: #4a3424; color: var(--gold-bright); border: 1px solid var(--gold-accent); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;" id="round-indicator">റൗണ്ട് 1 / 3</span>
+      <h1 style="font-size: 1.15rem;">CLUE ROUND</h1>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span class="turn-timer-badge" id="turn-timer">⏱️ 60s</span>
+        <span style="background: #3d291b; color: var(--gold-bright); border: 1px solid var(--gold-accent); padding: 4px 8px; border-radius: 4px; font-size: 0.78rem;" id="round-indicator">R1 / 3</span>
+      </div>
     </div>
 
     <div class="chat-box" id="chat-box"></div>
 
     <div id="my-turn-box">
-      <p style="margin-bottom: 6px;"><strong id="turn-player-name" style="color: var(--gold-bright);"></strong>ന്റെ ഊഴം:</p>
+      <p style="margin-bottom: 6px; font-size: 0.9rem;"><strong id="turn-player-name" style="color: var(--gold-bright);"></strong>'s Turn:</p>
       <div style="display: flex; gap: 8px;">
-        <input type="text" id="clue-input" placeholder="ചെറിയൊരു സൂചന പറയൂ/ടൈപ്പ് ചെയ്യൂ..." onkeydown="if(event.key==='Enter') sendClue()" />
+        <input type="text" id="clue-input" placeholder="Type clue or say aloud..." onkeydown="if(event.key==='Enter') sendClue()" />
         <button style="width: auto; padding: 0 18px;" id="clue-btn" onclick="sendClue()">Send</button>
       </div>
     </div>
 
-    <!-- Live In-Game Control Buttons -->
+    <!-- Live Controls -->
     <div class="action-grid">
-      <button class="skip-btn" onclick="skipCurrentTurn()">⏭️ ഈ ഊഴം സ്കിപ്പ് ചെയ്യുക</button>
-      <button class="danger" style="padding: 8px; font-size: 0.9rem;" onclick="requestGameRestart()">🔁 കളി റീസ്റ്റാർട്ട് ചെയ്യുക</button>
+      <button class="skip-btn" onclick="skipCurrentTurn()">⏭️ Pass Turn</button>
+      <button id="host-skip-all-btn" class="skip-btn" style="border-color:#ff9e9e; color:#ff9e9e; display:none;" onclick="skipAllRoundsToVote()">🗳️ Jump to Voting</button>
     </div>
+    <button class="danger" style="padding: 8px; font-size: 0.85rem; margin-top: 8px;" onclick="requestGameRestart()">🔁 Restart Lobby</button>
   </div>
 
   <!-- SCREEN 5: VOTING -->
   <div id="screen-voting" class="screen">
     <div class="vintage-header">
-      <h1>🗳️ വോട്ടിംഗ് സമയം!</h1>
-      <p class="subtitle">സംസാരിച്ച് ആലോചിച്ച് ഇമ്പോസ്റ്റർ ആരെന്ന് വോട്ട് ചെയ്യുക!</p>
+      <h1>VOTING PHASE</h1>
+      <p class="subtitle">Discuss and cast your single vote for the Imposter!</p>
     </div>
 
     <div class="timer" id="timer">60s</div>
 
     <div id="vote-options"></div>
-    <button class="danger" style="margin-top: 16px;" id="submit-vote-btn" onclick="castVote()">വോട്ട് രേഖപ്പെടുത്തുക</button>
+    <button class="danger" style="margin-top: 12px;" id="submit-vote-btn" onclick="castVote()">Submit Final Vote</button>
   </div>
 
   <!-- SCREEN 6: RESULTS -->
   <div id="screen-results" class="screen">
     <div class="vintage-header">
-      <h1>🏆 കളി അവസാനിച്ചു</h1>
+      <h1>MATCH CONCLUDED</h1>
     </div>
 
     <div class="card-box">
-      <p style="color: #6b4c2b; font-weight: bold;">യഥാർത്ഥ സിനിമ:</p>
+      <p style="color: #6b4c2b; font-weight: bold; font-size:0.85rem;">The Secret Movie Was:</p>
       <div class="card-secret" id="result-movie"></div>
-      <p style="margin-top: 10px; color: #6b4c2b; font-weight: bold;">ഇമ്പോസ്റ്റർ (കള്ളൻ):</p>
-      <div style="font-size: 1.3rem; font-weight: 800; color: var(--crimson);" id="result-imposter"></div>
+      <p style="margin-top: 10px; color: #6b4c2b; font-weight: bold; font-size:0.85rem;">The Imposter Was:</p>
+      <div style="font-size: 1.35rem; font-weight: 800; color: var(--crimson);" id="result-imposter"></div>
     </div>
     <div id="verdict-text" style="text-align: center; margin-bottom: 20px; font-weight: bold; font-size: 1.1rem;"></div>
-    <button id="restart-btn" onclick="restartGame()">വീണ്ടും കളിക്കാം</button>
+    <button id="restart-btn" onclick="restartGame()">Play Again</button>
   </div>
 
 </div>
 
 <script>
-  // 250 Abstracted Malayalam Movie Hints
+  // -------------------------------------------------------------
+  // 1. SOUND EFFECTS (Web Audio API)
+  // -------------------------------------------------------------
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  
+  function playBeep(freq, type, duration, delay = 0) {
+    setTimeout(() => {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }, delay * 1000);
+  }
+
+  function soundChime() {
+    playBeep(440, 'sine', 0.15, 0);
+    playBeep(554, 'sine', 0.15, 0.1);
+    playBeep(659, 'sine', 0.3, 0.2);
+  }
+
+  function soundTick() {
+    playBeep(800, 'triangle', 0.05, 0);
+  }
+
+  function soundVictory() {
+    playBeep(523, 'triangle', 0.15, 0);
+    playBeep(659, 'triangle', 0.15, 0.15);
+    playBeep(783, 'triangle', 0.35, 0.3);
+  }
+
+  function soundImposterWin() {
+    playBeep(300, 'sawtooth', 0.25, 0);
+    playBeep(220, 'sawtooth', 0.45, 0.25);
+  }
+
+  // -------------------------------------------------------------
+  // 2. EXPANDED CURATED MOVIE DATABASE
+  // -------------------------------------------------------------
   const movieDatabase = [
-    { movie: "മണിച്ചിത്രത്താഴ്", hint: "പഴയകാല വിശ്വാസങ്ങളും മനഃശാസ്ത്രവും ഏറ്റുമുട്ടുന്ന ഒരു ത്രില്ലർ." },
-    { movie: "ദൃശ്യം", hint: "ഒരു വലിയ രഹസ്യം മറച്ചുവെക്കാൻ ശ്രമിക്കുന്ന കുടുംബത്തിന്റെ കഥ." },
-    { movie: "കിരീടം", hint: "സാഹചര്യങ്ങൾ കാരണം ജീവിതം തകർന്നുപോകുന്ന ഒരു യുവാവിന്റെ ദുരന്തം." },
-    { movie: "സ്ഫടികം", hint: "അച്ഛനും മകനും തമ്മിലുള്ള ആശയപരമായ വലിയ സംഘർഷം." },
-    { movie: "ദേവാസുരം", hint: "അഹങ്കാരിയായ ഒരു തറവാടിയുടെ പതനവും തിരിച്ചറിവുകളും." },
-    { movie: "ഒരു വടക്കൻ വീരഗാഥ", hint: "ചരിത്രത്തിലെ ഒരു കഥയെ മറ്റൊരു കോണിലൂടെ നോക്കിക്കാണുന്ന ചിത്രം." },
-    { movie: "യോദ്ധാ", hint: "അന്യനാട്ടിൽ നടക്കുന്ന ഒരു രക്ഷാപ്രവർത്തനവും ആയോധനകലയും." },
-    { movie: "ചിത്രം", hint: "വലിയൊരു നുണയിൽ തുടങ്ങി ഹൃദയഭേദകമായ യാഥാർഥ്യത്തിൽ അവസാനിക്കുന്ന ചിത്രം." },
-    { movie: "കിലുക്കം", hint: "വിനോദസഞ്ചാര കേന്ദ്രത്തിൽ നടക്കുന്ന രസകരമായ സംഭവവികാസങ്ങൾ." },
-    { movie: "തൂവാനത്തുമ്പികൾ", hint: "മഴയുടെ പശ്ചാത്തലത്തിലുള്ള സങ്കീർണ്ണമായ ഒരു പ്രണയകഥ." },
-    { movie: "നമുക്കു പാർക്കാൻ മുന്തിരിത്തോപ്പുകൾ", hint: "ദുരന്തത്തിൽ കലാശിക്കുന്ന മനോഹരമായ ഒരു പ്രണയം." },
-    { movie: "സന്ദേശം", hint: "രാഷ്ട്രീയ അഭിപ്രായവ്യത്യാസങ്ങൾ കാരണം തകരുന്ന ഒരു കുടുംബം." },
-    { movie: "നാടോടിക്കാറ്റ്", hint: "ജോലി തേടി അലയുന്ന രണ്ട് സുഹൃത്തുക്കളുടെ അതിജീവന കഥ." },
-    { movie: "പട്ടണപ്രവേശം", hint: "രണ്ട് സാധാരണക്കാർ അബദ്ധത്തിൽ കുറ്റാന്വേഷകരാകുന്ന കോമഡി." },
-    { movie: "അക്കരെ അക്കരെ അക്കരെ", hint: "വിദേശത്ത് നടക്കുന്ന ഒരു രസകരമായ അന്വേഷണ കഥ." },
-    { movie: "ഇൻ ഹരിഹർ നഗർ", hint: "നാല് യുവാക്കൾ അബദ്ധത്തിൽ ഒരു ക്രൈമിൽ ചെന്ന് ചാടുന്നത്." },
-    { movie: "ഗോഡ്ഫാദർ", hint: "രണ്ട് വലിയ കുടുംബങ്ങൾ തമ്മിലുള്ള കാലങ്ങളായുള്ള ശത്രുത." },
-    { movie: "റാംജിറാവു സ്പീക്കിംഗ്", hint: "ഒരു തെറ്റായ ഫോൺകോൾ കാരണം ഉണ്ടാകുന്ന വലിയ പ്രശ്നങ്ങൾ." },
-    { movie: "മാന്നാർ മത്തായി സ്പീക്കിംഗ്", hint: "ഒരു കലാസമിതി നേരിടുന്ന അപ്രതീക്ഷിത പ്രതിസന്ധികൾ." },
-    { movie: "വന്ദനം", hint: "പോലീസ് ഡ്യൂട്ടിക്കിടയിൽ സംഭവിക്കുന്ന ഒരു പ്രണയവും അതിന്റെ ദുരന്തവും." },
-    { movie: "മിഥുനം", hint: "സ്വന്തമായി ഒരു ബിസിനസ്സ് തുടങ്ങാൻ ശ്രമിക്കുന്ന യുവാവിന്റെ ബുദ്ധിമുട്ടുകൾ." },
-    { movie: "വരവേൽപ്പ്", hint: "നാട്ടിൽ തിരിച്ചെത്തുന്ന പ്രവാസിയുടെ ജീവിത യാഥാർത്ഥ്യങ്ങൾ." },
-    { movie: "സന്മനസ്സുള്ളവർക്ക് സമാധാനം", hint: "സ്വന്തം വീട് വിട്ടുകിട്ടാൻ ഒരു മനുഷ്യൻ നടത്തുന്ന പാഴ്ശ്രമങ്ങൾ." },
-    { movie: "ഗാന്ധിനഗർ 2nd സ്ട്രീറ്റ്", hint: "ജോലിയില്ലാത്ത യുവാവ് മറ്റൊരു വേഷത്തിൽ ജോലി നേടുന്നത്." },
-    { movie: "മുകുന്ദേട്ടാ സുമിത്ര വിളിക്കുന്നു", hint: "ചെറിയ നുണകൾ പറഞ്ഞ് ജീവിതം മുന്നോട്ട് കൊണ്ടുപോകുന്ന ഒരാൾ." },
-    { movie: "പഞ്ചാബി ഹൗസ്", hint: "കടബാധ്യതയിൽ നിന്നും രക്ഷപ്പെടാൻ ഒരാൾ നടത്തുന്ന വലിയൊരു നാടകം." },
-    { movie: "മീശമാധവൻ", hint: "ഒരു ഗ്രാമത്തിലെ പ്രശ്നങ്ങളും പ്രണയവും നിറഞ്ഞ കോമഡി ചിത്രം." },
-    { movie: "സിഐഡി മൂസ", hint: "സ്വകാര്യ അന്വേഷകനാകാൻ ആഗ്രഹിക്കുന്ന യുവാവിന്റെ കോമഡികൾ." },
-    { movie: "കല്യാണരാമൻ", hint: "ഒരു ആഘോഷത്തിൽ തുടങ്ങി വലിയൊരു ദുരന്തത്തിലേക്ക് നീങ്ങുന്ന കഥ." },
-    { movie: "തെങ്കാശിപ്പട്ടണം", hint: "രണ്ട് സുഹൃത്തുക്കളുടെ ജീവിതത്തിൽ പ്രണയം ഉണ്ടാക്കുന്ന മാറ്റങ്ങൾ." },
-    { movie: "ക്രോണിക് ബാച്ചിലർ", hint: "വിവാഹം കഴിക്കില്ലെന്ന് തീരുമാനിച്ച ഒരാളുടെ ജീവിതത്തിലേക്ക് മറ്റുള്ളവർ കടന്നുവരുന്നത്." },
-    { movie: "ഫ്രണ്ട്സ്", hint: "ഒരു ചെറിയ തെറ്റിദ്ധാരണ കാരണം തകരുന്ന വലിയ സൗഹൃദം." },
-    { movie: "വിയറ്റ്നാം കോളനി", hint: "ഒരു പ്രത്യേക പ്രദേശം ഒഴിപ്പിക്കാൻ വരുന്നവരും അവിടുത്തുകാരും തമ്മിലുള്ള ബന്ധം." },
-    { movie: "കോട്ടയം കുഞ്ഞച്ചൻ", hint: "ഒരു സാധാരണ ഗ്രാമത്തിലേക്ക് എത്തുന്ന മുൻ കുറ്റവാളിയുടെ കഥ." },
-    { movie: "ഇൻസ്പെക്ടർ ബൽറാം", hint: "നീതിക്ക് വേണ്ടി പോരാടുന്ന ഒരു അന്വേഷണ ഉദ്യോഗസ്ഥൻ." },
-    { movie: "കമ്മീഷണർ", hint: "അഴിമതിക്കെതിരെ ശക്തമായി പ്രതികരിക്കുന്ന ഒരു പോലീസ് ഉദ്യോഗസ്ഥൻ." },
-    { movie: "ദ കിംഗ്", hint: "ഉന്നത ഭരണാധികാരിയും അധികാര വർഗ്ഗവും തമ്മിലുള്ള പോരാട്ടം." },
-    { movie: "ആറാം തമ്പുരാൻ", hint: "അജ്ഞാതനായ ഒരാൾ ഒരു ഗ്രാമത്തിന്റെ രക്ഷകനായി മാറുന്നത്." },
-    { movie: "ധ്രുവം", hint: "പ്രതികാരവും അഭിമാനവും ഇതിവൃത്തമായ ഒരു ആക്ഷൻ ചിത്രം." },
-    { movie: "വാത്സല്യം", hint: "കുടുംബത്തിന് വേണ്ടി എല്ലാം ത്യജിച്ച ഒരാൾക്ക് ലഭിക്കുന്ന അവഗണന." },
-    { movie: "അമരം", hint: "മക്കളുടെ ഭാവിക്ക് വേണ്ടി ജീവിക്കുന്ന ഒരു പിതാവിന്റെ ദുഃഖം." },
-    { movie: "കാഴ്ച", hint: "അഭയം തേടിയെത്തുന്ന ഒരാളെ സ്വന്തം വീട്ടിലെ അംഗമാക്കുന്നത്." },
-    { movie: "തനിയാവർത്തനം", hint: "സമൂഹത്തിന്റെ അന്ധവിശ്വാസങ്ങൾ കാരണം നശിക്കുന്ന ഒരു ജീവിതം." },
-    { movie: "പെരുന്തച്ചൻ", hint: "തൊഴിലിലെ അസൂയയും കുറ്റബോധവും നിറഞ്ഞ ഒരു ചരിത്രകഥ." },
-    { movie: "സദയം", hint: "വളരെ ക്രൂരമായ ഒരു കുറ്റകൃത്യത്തിന് പിന്നിലെ മാനസികാവസ്ഥ." },
-    { movie: "ചെങ്കോൽ", hint: "ഒരിക്കൽ വഴിതെറ്റിയവന് പിന്നീട് ഒരിക്കലും സാധാരണ ജീവിതം സാധ്യമല്ലെന്ന യാഥാർഥ്യം." },
-    { movie: "മൂന്നാം പക്കം", hint: "സന്തോഷം നിറഞ്ഞ ഒരു കാത്തിരിപ്പ് അപ്രതീക്ഷിത ദുരന്തത്തിൽ അവസാനിക്കുന്നത്." },
-    { movie: "ദശരഥം", hint: "കുടുംബബന്ധങ്ങൾ ഇല്ലാത്ത ഒരാൾ പണത്തിലൂടെ സ്നേഹം നേടാൻ ശ്രമിക്കുന്നത്." },
-    { movie: "ഭരതം", hint: "ഒരു വലിയ ദുരന്തം മറച്ചുവെച്ച് കുടുംബത്തെ സംരക്ഷിക്കാൻ ശ്രമിക്കുന്ന കഥ." },
-    { movie: "ഹിസ് ഹൈനസ് അബ്ദുള്ള", hint: "മറ്റൊരു ലക്ഷ്യത്തോടെ എത്തുന്ന ഒരാൾക്ക് പിന്നീട് ഉണ്ടാകുന്ന മാനസിക മാറ്റം." },
-    { movie: "കമലാദളം", hint: "കലയോടുള്ള സമർപ്പണവും അതിനെത്തുടർന്നുണ്ടാകുന്ന ദുരന്തങ്ങളും." },
-    { movie: "രാജാവിന്റെ മകൻ", hint: "അധികാരവും അധോലോകവും തമ്മിലുള്ള പകയുടെ കഥ." },
-    { movie: "ന്യൂഡൽഹി", hint: "ശാരീരികമായി തളർന്നിട്ടും ബുദ്ധികൊണ്ട് വലിയൊരു പ്രതികാരം ചെയ്യുന്നത്." },
-    { movie: "ആഗസ്റ്റ് 1", hint: "വലിയൊരു വിഐപിയുടെ ജീവൻ രക്ഷിക്കാനുള്ള പോലീസിന്റെ പോരാട്ടം." },
-    { movie: "ഒരു സിബിഐ ഡയറിക്കുറിപ്പ്", hint: "വളരെ ബുദ്ധിപൂർവ്വം ആസൂത്രണം ചെയ്ത ഒരു കൊലപാതകത്തിന്റെ അന്വേഷണം." },
-    { movie: "ജാഗ്രത", hint: "പ്രശസ്തയായ ഒരാളുടെ മരണത്തിന് പിന്നിലെ രഹസ്യങ്ങൾ അന്വേഷിക്കുന്നത്." },
-    { movie: "സേതുരാമയ്യർ സിബിഐ", hint: "തുടർച്ചയായി നടക്കുന്ന അസ്വാഭാവിക മരണങ്ങൾക്ക് പിന്നിലെ കാരണം തേടുന്നത്." },
-    { movie: "നേരറിയാൻ സിബിഐ", hint: "ഒരു പഴയ തറവാട്ടിൽ നടക്കുന്ന മരണത്തിന്റെ യഥാർത്ഥ കാരണം കണ്ടെത്തുന്നത്." },
-    { movie: "സിബിഐ 5: ദ ബ്രെയിൻ", hint: "വ്യത്യസ്ത രീതികളിൽ നടക്കുന്ന കൊലപാതകങ്ങൾ തമ്മിലുള്ള ബന്ധം കണ്ടെത്തുന്നത്." },
-    { movie: "രാവണപ്രഭു", hint: "പഴയൊരു ശത്രുതയുടെ തുടർച്ചയായി അടുത്ത തലമുറയും പോരടിക്കുന്നത്." },
-    { movie: "വല്ല്യേട്ടൻ", hint: "സഹോദരങ്ങളെ സംരക്ഷിക്കാൻ സ്വന്തം ജീവിതം മാറ്റിവെക്കുന്ന ഒരാൾ." },
-    { movie: "നരസിംഹം", hint: "തെറ്റായ കുറ്റത്തിന് ശിക്ഷിക്കപ്പെട്ട ഒരാളുടെ ശക്തമായ തിരിച്ചുവരവ്." },
-    { movie: "റൺവേ", hint: "വീട്ടുകാർ അറിയാതെ നിയമവിരുദ്ധമായ കാര്യങ്ങൾ ചെയ്യുന്ന ഒരാൾ." },
-    { movie: "കുഞ്ഞിക്കൂനൻ", hint: "ശാരീരിക വൈകല്യമുള്ള ഒരാളുടെ വലിയ മനസ്സ് കാണിക്കുന്ന കഥ." },
-    { movie: "ചാന്തുപൊട്ട്", hint: "സമൂഹം കളിയാക്കുന്ന ഒരാൾ സ്വന്തം കഴിവ് തെളിയിച്ച് കാണിക്കുന്നത്." },
-    { movie: "പാണ്ടിപ്പട", hint: "രണ്ട് വലിയ വ്യക്തികൾക്കിടയിലെ സ്ഥലത്തർക്കത്തിൽ പെട്ടുപോകുന്ന സാധാരണക്കാരൻ." },
-    { movie: "മായാവി", hint: "മറ്റൊരാൾക്ക് വേണ്ടി കുറ്റം ഏൽക്കുകയും ഒളിഞ്ഞുനിന്ന് സഹായിക്കുകയും ചെയ്യുന്നത്." },
-    { movie: "ട്വന്റി:20", hint: "പല വ്യക്തികൾ ഉൾപ്പെട്ട ഒരു വലിയ മെഡിക്കൽ ക്രൈം ത്രില്ലർ." },
-    { movie: "പോക്കിരിരാജ", hint: "തെറ്റിദ്ധാരണ കാരണം പിരിഞ്ഞുപോയ സഹോദരങ്ങൾ വർഷങ്ങൾക്ക് ശേഷം ഒന്നിക്കുന്നത്." },
-    { movie: "പുലിമുരുകൻ", hint: "ഗ്രാമത്തെ വന്യമൃഗങ്ങളിൽ നിന്ന് രക്ഷിക്കുന്ന ധീരനായ ഒരാളുടെ കഥ." },
-    { movie: "കുറുപ്പ്", hint: "സ്വന്തം ലാഭത്തിന് വേണ്ടി വളരെ ക്രൂരമായ ഒരു തട്ടിപ്പ് നടത്തുന്ന കഥ." },
-    { movie: "കണ്ണൂർ സ്ക്വാഡ്", hint: "വളരെ ബുദ്ധിമുട്ടി രാജ്യത്തുടനീളം സഞ്ചരിച്ച് കുറ്റവാളികളെ പിടികൂടുന്നത്." },
-    { movie: "നൻപകൽ നേരത്ത് മയക്കം", hint: "യാത്രയ്ക്കിടയിൽ ഒരാളുടെ വ്യക്തിത്വം പൂർണ്ണമായും മാറിപ്പോകുന്നത്." },
-    { movie: "ചുരുളി", hint: "ചെന്നെത്തിപ്പെടാൻ പാടില്ലാത്ത ഒരു ദുരൂഹ സ്ഥലത്ത് പെട്ടുപോകുന്ന കഥ." },
-    { movie: "ജല്ലിക്കട്ട്", hint: "മനുഷ്യന്റെ ഉള്ളിലെ മൃഗീയമായ സ്വഭാവം പുറത്തുവരുന്ന ഒരു രാത്രി." },
-    { movie: "അങ്കമാലി ഡയറീസ്", hint: "ഒരു പ്രത്യേക നാട്ടിലെ ചെറുപ്പക്കാരുടെ ജീവിതവും സംഘർഷങ്ങളും." },
-    { movie: "ഈ.മ.യൗ.", hint: "ഒരു മരണാനന്തര ചടങ്ങ് സംഘടിപ്പിക്കാൻ ശ്രമിക്കുമ്പോൾ ഉണ്ടാകുന്ന പ്രശ്നങ്ങൾ." },
-    { movie: "ആമേൻ", hint: "ഒരു ചെറിയ ഗ്രാമത്തിലെ വിശ്വാസങ്ങളും അത്ഭുതങ്ങളും നിറഞ്ഞ കഥ." },
-    { movie: "നോർത്ത് 24 കാതം", hint: "വലിയ നിർബന്ധബുദ്ധിയുള്ള ഒരാൾ അപ്രതീക്ഷിത യാത്രയിൽ മാറുന്നത്." },
-    { movie: "സുഡാനി ഫ്രം നൈജീരിയ", hint: "ഭാഷകൾക്കതീതമായ മനുഷ്യസ്നേഹം കാണിക്കുന്ന ഒരു സ്പോർട്സ് ചിത്രം." },
-    { movie: "തൊണ്ടിമുതലും ദൃക്സാക്ഷിയും", hint: "വളരെ ചെറിയ ഒരു മോഷണം വലിയൊരു സംഭവമായി മാറുന്നത്." },
-    { movie: "മെമ്മറീസ്", hint: "ഒരു പഴയ ട്രോമയിൽ ജീവിക്കുന്ന ആൾ ഒരു സീരിയൽ കില്ലറെ തേടുന്നത്." },
-    { movie: "അഞ്ചാം പാതിരാ", hint: "കഴിഞ്ഞകാലത്തെ ഒരു വലിയ തെറ്റിനുള്ള പ്രതികാരമായി നടക്കുന്ന കൊലപാതകങ്ങൾ." },
-    { movie: "ട്രാഫിക്", hint: "സമയത്തോട് മത്സരിച്ച് ഒരു ജീവൻ രക്ഷിക്കാനുള്ള കൂട്ടായ ശ്രമം." },
-    { movie: "മുംബൈ പോലീസ്", hint: "ഓർമ്മ നഷ്‌ടപ്പെട്ടൊരാൾ സ്വന്തം ഭൂതകാലത്തിലെ തെറ്റുകൾ കണ്ടെത്തുന്നത്." },
-    { movie: "ലെഫ്റ്റ് റൈറ്റ് ലെഫ്റ്റ്", hint: "വ്യത്യസ്ത ചുറ്റുപാടുകളിൽ വളർന്ന മൂന്നു പേരുടെ രാഷ്ട്രീയ ജീവിതം." },
-    { movie: "ഇയ്യോബിന്റെ പുസ്തകം", hint: "പഴയകാലത്തെ അധികാര വടംവലിയും കുടുംബത്തിലെ രക്തച്ചൊരിച്ചിലും." },
-    { movie: "ഡബിൾ ബാരൽ", hint: "വിലപിടിപ്പുള്ള രണ്ട് വസ്തുക്കൾക്ക് വേണ്ടി പലരും നടത്തുന്ന ഓട്ടപ്പാച്ചിൽ." },
-    { movie: "എന്ന് നിന്റെ മൊയ്തീൻ", hint: "സമൂഹത്തിന്റെ വിലക്കുകൾക്കിടയിൽ ജീവിച്ച യഥാർത്ഥ പ്രണയകഥ." },
-    { movie: "ചാർലി", hint: "എവിടെയും നിൽക്കാതെ സഞ്ചരിക്കുന്ന തികച്ചും വ്യത്യസ്തനായ ഒരു മനുഷ്യൻ." },
-    { movie: "ഗുപ്പി", hint: "ഒരു ഗ്രാമത്തിലെ ചെറിയൊരു ഈഗോ പ്രശ്നം വലിയ ദുരന്തമാവുന്നത്." },
-    { movie: "ടേക്ക് ഓഫ്", hint: "യുദ്ധഭൂമിയിൽ കുടുങ്ങിപ്പോയ കുറച്ചുപേരുടെ അതിജീവന കഥ." },
-    { movie: "പറവ", hint: "ചെറിയ കുട്ടികളുടെ വിനോദങ്ങളും മുതിർന്നവരുടെ പ്രതികാരവും കലർന്ന കഥ." },
-    { movie: "ജോസഫ്", hint: "അസ്വാഭാവിക മരണങ്ങൾക്ക് പിന്നിലെ വലിയ മെഡിക്കൽ തട്ടിപ്പ് കണ്ടെത്തുന്നത്." },
-    { movie: "വൈറസ്", hint: "അജ്ഞാതമായ ഒരു രോഗത്തെ ഒരു നാട് മുഴുവൻ ചേർന്ന് നേരിടുന്നത്." },
-    { movie: "ഹെലൻ", hint: "അപ്രതീക്ഷിതമായി അപകടത്തിൽ കുടുങ്ങുന്ന ഒരാളുടെ അതിജീവനം." },
-    { movie: "ഡ്രൈവിംഗ് ലൈസൻസ്", hint: "വളരെ പ്രശസ്തനായ ഒരാളും സാധാരണക്കാരനും തമ്മിലുള്ള ഈഗോ ക്ലാഷ്." },
-    { movie: "അയ്യപ്പനും കോശിയും", hint: "നിയമപാലകനും മുൻ സൈനികനും തമ്മിലുള്ള കടുത്ത അഭിമാന പോരാട്ടം." },
-    { movie: "സീ യു സൂൺ", hint: "സാങ്കേതികവിദ്യയുടെ സഹായത്തോടെ കാണാതായ ഒരാളെ കണ്ടെത്തുന്നത്." },
-    { movie: "ദി ഗ്രേറ്റ് ഇന്ത്യൻ കിച്ചൻ", hint: "ദിവസേനയുള്ള വീട്ടുജോലികളിലെ സ്ത്രീകളുടെ നിസ്സഹായത തുറന്നുകാട്ടുന്ന ചിത്രം." },
-    { movie: "നായാട്ട്", hint: "സാഹചര്യങ്ങൾ കാരണം നിയമപാലകർ തന്നെ കുറ്റവാളികളായി ഓടേണ്ടി വരുന്നത്." },
-    { movie: "മാലിക്", hint: "ഒരു തീരദേശ ഗ്രാമത്തിന്റെ ഉയർച്ചയും അവിടുത്തെ നേതാവിന്റെ ജീവിതവും." },
-    { movie: "ഹൃദയം", hint: "കോളേജ് കാലഘട്ടത്തിൽ നിന്ന് പക്വതയിലേക്കുള്ള ഒരു യുവാവിന്റെ യാത്ര." },
-    { movie: "ജന ഗണ മന", hint: "ഒരു വലിയ സംഭവത്തിന് പിന്നിലെ യാഥാർഥ്യങ്ങൾ കോടതിയിൽ തെളിയിക്കുന്നത്." },
-    { movie: "തല്ലുമാല", hint: "തുടർച്ചയായ പ്രശ്നങ്ങളും അടിപിടികളും മാത്രം നിറഞ്ഞ ചെറുപ്പക്കാരുടെ കഥ." },
-    { movie: "ന്നാ താൻ കേസ് കൊട്", hint: "ഒരു ചെറിയ അപകടത്തിന് കാരണക്കാരായ അധികാര വർഗ്ഗത്തെ ചോദ്യം ചെയ്യുന്നത്." },
-    { movie: "റോഷാക്ക്", hint: "മരിച്ചുപോയ ഒരാളോട് പകവീട്ടാൻ അറ്റം വരെ പോകുന്ന ഒരു മനുഷ്യൻ." },
-    { movie: "രോമാഞ്ചം", hint: "കുറച്ചു സുഹൃത്തുക്കൾക്കിടയിൽ നടക്കുന്ന അസ്വാഭാവികവും രസകരവുമായ സംഭവങ്ങൾ." },
-    { movie: "ഇരട്ട", hint: "രണ്ട് സ്വഭാവമുള്ള സഹോദരങ്ങൾക്കിടയിൽ നടക്കുന്ന ഒരു കൊലപാതക അന്വേഷണം." },
-    { movie: "2018", hint: "ഒരു വലിയ പ്രകൃതിദുരന്തത്തെ സാധാരണക്കാർ ഒത്തുചേർന്ന് നേരിടുന്ന കഥ." },
-    { movie: "ഗരുഡൻ", hint: "അങ്ങേയറ്റം ബുദ്ധിമാനായ രണ്ട് വ്യക്തികൾ തമ്മിലുള്ള നിയമപരമായ പോരാട്ടം." },
-    { movie: "നേര്", hint: "നീതി കിട്ടില്ലെന്ന് ഉറപ്പായ കേസിൽ സത്യം പുറത്തുകൊണ്ടുവരുന്നത്." },
-    { movie: "എബ്രഹാം ഓസ്‌ലർ", hint: "കടുത്ത വിഷാദരോഗമുള്ള ഉദ്യോഗസ്ഥൻ സങ്കീർണ്ണമായ കേസന്വേഷിക്കുന്നത്." },
-    { movie: "ആടുജീവിതം", hint: "വിദേശത്ത് എത്തിപ്പെട്ടുപോകുന്ന ദാരുണമായ ഒരു അതിജീവന കഥ." },
-    { movie: "ആവേശം", hint: "കോളേജ് വിദ്യാർത്ഥികൾ ഒരു അധോലോക നായകന്റെ സഹായം തേടുന്നത്." },
-    { movie: "വർഷങ്ങൾക്ക് ശേഷം", hint: "വലിയ സ്വപ്നങ്ങളുമായി നാടുവിടുന്ന രണ്ട് സുഹൃത്തുക്കളുടെ കഥ." },
-    { movie: "ടർബോ", hint: "നാട്ടിൻപുറത്തുകാരൻ വലിയൊരു ഗൂഢാലോചനയിൽ ചെന്ന് പെടുന്നത്." },
-    { movie: "ഗോളം", hint: "ഒരു വലിയ കെട്ടിടത്തിനുള്ളിൽ വെച്ച് നടക്കുന്ന ബുദ്ധിപരമായ കൊലപാതകം." },
-    { movie: "കിഷ്കിന്ധാ കാണ്ഡം", hint: "ഓർമ്മക്കുറവുള്ള ഒരാളും കാണാതായ ഒരു വസ്തുവും തമ്മിലുള്ള ദുരൂഹത." },
-    { movie: "ബൊഗയ്ൻവില്ല", hint: "ഓർമ്മകൾ നഷ്ടപ്പെടുന്ന ഒരാളെ കേന്ദ്രീകരിച്ച് നടക്കുന്ന ക്രൈം ത്രില്ലർ." },
-    { movie: "എആർഎം (അജയന്റെ രണ്ടാം മോഷണം)", hint: "പല കാലഘട്ടങ്ങളിലായി നടക്കുന്ന ഒരു നിധി സംരക്ഷണ കഥ." },
-    { movie: "പഞ്ചവടിപ്പാലം", hint: "രാഷ്ട്രീയക്കാരുടെ അഴിമതി ഒരു നാടിനെ എങ്ങനെ ബാധിക്കുന്നുവെന്ന ഹാസ്യം." },
-    { movie: "ചിന്താവിഷ്ടയായ ശ്യാമള", hint: "ഉത്തരവാദിത്തമില്ലാത്ത ഭർത്താവ് കാരണം ബുദ്ധിമുട്ടുന്ന ഒരു കുടുംബം." },
-    { movie: "വടക്കുനോക്കി യന്ത്രം", hint: "സ്വന്തം ഭാര്യയെ സംശയിക്കുന്ന അപകർഷതാബോധമുള്ള ഒരാളുടെ കഥ." },
-    { movie: "മേലേപ്പറമ്പിൽ ആൺവീട്", hint: "വീട്ടുകാർ അറിയാതെ കൊണ്ടുവരുന്ന ബന്ധം മറച്ചുവെക്കാൻ പാടുപെടുന്നത്." },
-    { movie: "അരം + അരം = കിന്നരം", hint: "തുടർച്ചയായ തെറ്റിദ്ധാരണകൾ കാരണം ഉണ്ടാകുന്ന കോമഡി രംഗങ്ങൾ." },
-    { movie: "മഴ പെയ്യുന്നു മദ്ദളം കൊട്ടുന്നു", hint: "ആളുകളെ മാറിപ്പോകുന്നത് കാരണം ഉണ്ടാകുന്ന വലിയ തമാശകൾ." },
-    { movie: "പൂക്കാലം വരവായി", hint: "തീരെ പ്രതീക്ഷിക്കാത്ത രണ്ട് വ്യക്തികൾ തമ്മിൽ ഉണ്ടാകുന്ന ആത്മബന്ധം." },
-    { movie: "ഐ ഓട്ടോ", hint: "സാധാരണക്കാരനും വലിയ വീട്ടിലെ കുട്ടിയും തമ്മിലുള്ള പ്രണയകഥ." },
-    { movie: "ബോയിങ് ബോയിങ്", hint: "ഒരേ സമയം പലരെയും കബളിപ്പിക്കാൻ ശ്രമിച്ചു പരാജയപ്പെടുന്ന കഥ." },
-    { movie: "അരമന വീടും അഞ്ഞൂറ് തടിയും", hint: "വലിയ പാരമ്പര്യം അവകാശപ്പെടുന്ന ഒരു സാധാരണ കുടുംബത്തിന്റെ തമാശകൾ." },
-    { movie: "കല്യാൺജി ആനന്ദ്ജി", hint: "കല്യാണം നടത്തിക്കൊടുക്കുന്നവർക്ക് തന്നെ പണികിട്ടുന്ന കോമഡി." },
-    { movie: "ജൂനിയർ മാൻഡ്രേക്ക്", hint: "ഒരു നിർഭാഗ്യകരമായ വസ്തു വീട്ടിൽ വരുന്നതും തുടർന്നുണ്ടാകുന്ന പ്രശ്നങ്ങളും." },
-    { movie: "മാട്ടുപ്പെട്ടി മച്ചാൻ", hint: "പണക്കാരനാണെന്ന് തെറ്റിദ്ധരിപ്പിച്ച് കല്യാണം കഴിക്കാൻ ശ്രമിക്കുന്നത്." },
-    { movie: "കൊട്ടാരം വീട്ടിലെ അപ്പുട്ടൻ", hint: "പണമുണ്ടായിട്ടും വിദ്യാഭ്യാസമില്ലാത്തതിന്റെ പേരിൽ അവഗണിക്കപ്പെടുന്ന ഒരാൾ." },
-    { movie: "സിഐഡി ഉണ്ണികൃഷ്ണൻ ബിഎ ബിഎഡ്", hint: "അന്വേഷണ ഉദ്യോഗസ്ഥനാകാൻ ആഗ്രഹിക്കുന്ന ആളുടെ അബദ്ധങ്ങൾ." },
-    { movie: "അയാൾ കഥയെഴുതുകയാണ്", hint: "ഒരു എഴുത്തുകാരന്റെ കഥയിലെ കാര്യങ്ങൾ യഥാർത്ഥ ജീവിതത്തിൽ പ്രശ്നമാകുന്നത്." },
-    { movie: "ഉസ്താദ്", hint: "നാട്ടിൽ നല്ലവനായ ഒരാൾ രഹസ്യമായി അധോലോകം നിയന്ത്രിക്കുന്നത്." },
-    { movie: "ഒളിമ്പ്യൻ അന്തോണി Adam", hint: "ഒരു രഹസ്യ അന്വേഷണത്തിനായി കുട്ടികളുടെ ഇടയിലേക്ക് വരുന്ന ഉദ്യോഗസ്ഥൻ." },
-    { movie: "കാക്കക്കുയിൽ", hint: "ഇല്ലാത്ത കുറവുകൾ അഭിനയിച്ച് രണ്ട് സുഹൃത്തുക്കൾ നടത്തുന്ന തട്ടിപ്പ്." },
-    { movie: "കിളിച്ചുണ്ടൻ മാമ്പഴം", hint: "നാട്ടിൽ തിരിച്ചെത്തുമ്പോൾ പഴയ പ്രണയിനിയെ വീണ്ടെടുക്കാൻ ശ്രമിക്കുന്നത്." },
-    { movie: "ബാലേട്ടൻ", hint: "മറ്റാർക്കും അറിയാത്ത ഒരു വലിയ രഹസ്യം കാത്തുസൂക്ഷിക്കുന്ന ഗൃഹനാഥൻ." },
-    { movie: "വെള്ളിനക്ഷത്രം", hint: "ഒരു കുടുംബത്തിൽ തലമുറകളായി പിന്തുടരുന്ന ഒരു ശാപവും പ്രേതബാധയും." },
-    { movie: "അനന്തഭദ്രം", hint: "ദുർമന്ത്രവാദവും പുരാതനമായ വിശ്വാസങ്ങളും നിറഞ്ഞ മിസ്റ്റിക് ത്രില്ലർ." },
-    { movie: "ക്ലാസ്മേറ്റ്സ്", hint: "പഴയകാലത്തെ ഒരു വലിയ ദുരന്തത്തിന്റെ സത്യാവസ്ഥ വർഷങ്ങൾക്ക് ശേഷം കണ്ടെത്തുന്നത്." },
-    { movie: "രാജമാണിക്യം", hint: "അക്ഷരാഭ്യാസമില്ലാത്ത ഒരാൾ വലിയൊരു ബിസിനസ്സ് സാമ്രാജ്യം നിയന്ത്രിക്കുന്നത്." },
-    { movie: "രസതന്ത്രം", hint: "വളരെ രഹസ്യമായി വേഷം മാറി കഴിയേണ്ടി വരുന്ന ഒരാളുടെ കഥ." },
-    { movie: "കഥ പറയുമ്പോൾ", hint: "വളരെ ഉയർന്ന നിലയിലുള്ള ഒരാളും സാധാരണക്കാരനും തമ്മിലുള്ള പഴയകാല സൗഹൃദം." },
-    { movie: "ഛോട്ടാ മുംബൈ", hint: "ഉത്തരവാദിത്തമില്ലാതെ നടക്കുന്ന കുറച്ചു സുഹൃത്തുക്കൾ വലിയൊരു പ്രശ്നത്തിൽ പെടുന്നത്." },
-    { movie: "ഹലോ", hint: "ഒരു ഫോൺകോൾ കാരണം ഒരാളുടെ ജീവിതം പൂർണ്ണമായി മാറുന്നത്." },
-    { movie: "പ്രാഞ്ചിയേട്ടൻ & ദി സെയ്ന്റ്", hint: "സമൂഹത്തിൽ വലിയവനാകാൻ പണമുണ്ടായിട്ടും ബുദ്ധിമുട്ടുന്ന ഒരാൾ." },
-    { movie: "സാൾട്ട് എൻ പെപ്പർ", hint: "ഭക്ഷണത്തോടുള്ള ഇഷ്ടം കാരണം പരിചയപ്പെടുന്ന രണ്ട് അപരിചിതർ." },
-    { movie: "തട്ടത്തിൻ മറയത്ത്", hint: "മതത്തിന്റെ വേലിക്കെട്ടുകൾ പൊട്ടിക്കുന്ന ഒരു മനോഹര പ്രണയകഥ." },
-    { movie: "ഡയമണ്ട് നെക്ലേസ്", hint: "വരുമാനത്തിൽ കൂടുതൽ ആഡംബരം കാണിച്ച് കടക്കെണിയിലാകുന്ന ഒരാൾ." },
-    { movie: "സ്പിരിറ്റ്", hint: "ഒരു വലിയ ദുശ്ശീലത്തിൽ നിന്ന് പുറത്തുകടക്കാൻ ഒരാൾ നടത്തുന്ന പോരാട്ടം." },
-    { movie: "1983", hint: "തനിക്ക് നേടാൻ കഴിയാത്ത സ്വപ്നം അടുത്ത തലമുറയിലൂടെ നേടാൻ ശ്രമിക്കുന്നത്." },
-    { movie: "ഓം ശാന്തി ഓശാന", hint: "വർഷങ്ങളോളം ഒരു വ്യക്തിക്ക് പുറകെ നടക്കുന്ന ഒരാളുടെ പ്രണയകഥ." },
-    { movie: "സപ്തമശ്രീ തസ്കരാഹാ", hint: "വലിയൊരു മോഷണം നടത്താൻ ഒന്നിക്കുന്ന മുൻപരിചയമില്ലാത്ത കുറച്ചുപേർ." },
-    { movie: "ജേക്കബിന്റെ സ്വർഗ്ഗരാജ്യം", hint: "അപ്രതീക്ഷിതമായി വലിയൊരു കടബാധ്യതയിൽ പെട്ടുപോകുന്ന ഒരു കുടുംബം." },
-    { movie: "ഒപ്പം", hint: "കാഴ്ചശക്തിയില്ലാത്ത ഒരാൾ വളരെ ബുദ്ധിമാനായ ഒരു കുറ്റവാളിയെ നേരിടുന്നത്." },
-    { movie: "ഗോദ", hint: "പഴയകാല സ്പോർട്സ് പാരമ്പര്യം തിരികെ കൊണ്ടുവരാൻ ശ്രമിക്കുന്ന ഒരു ഗ്രാമം." },
-    { movie: "ഞണ്ടുകളുടെ നാട്ടിൽ ഒരിടവേള", hint: "കുടുംബത്തിലെ ഒരാൾക്ക് വലിയൊരു അസുഖം വരുമ്പോഴുള്ള സാഹചര്യങ്ങൾ." },
-    { movie: "വരത്തൻ", hint: "സ്വന്തം വീട്ടിലേക്ക് കടന്നുകയറുന്നവരെ ജീവൻമരണ പോരാട്ടത്തിലൂടെ നേരിടുന്നത്." },
-    { movie: "ലൂസിഫർ", hint: "അധികാരത്തിന് വേണ്ടിയുള്ള വലിയ രാഷ്ട്രീയ കളികളും അതിലെ രഹസ്യങ്ങളും." },
-    { movie: "ഇഷ്ക്", hint: "സദാചാര പോലീസിങ്ങിനിരയാകുന്ന ഒരാൾ നൽകുന്ന വളരെ ക്രൂരമായ തിരിച്ചടി." },
-    { movie: "ഉണ്ട", hint: "യാതൊരു സജ്ജീകരണങ്ങളും ഇല്ലാതെ അപകടകരമായ സ്ഥലത്ത് ജോലി ചെയ്യേണ്ടി വരുന്നത്." },
-    { movie: "ബ്രോ ഡാഡി", hint: "ഒരു വലിയ കുടുംബത്തിൽ ഒരേസമയം നടക്കുന്ന രണ്ട് വലിയ സർപ്രൈസുകൾ." },
-    { movie: "മിന്നൽ മുരളി", hint: "ഒരു അത്ഭുത ശക്തി ലഭിക്കുന്ന രണ്ട് വ്യക്തികൾ തമ്മിലുള്ള പോരാട്ടം." },
-    { movie: "ജയ ജയ ജയ ജയ ഹേ", hint: "ഗാർഹിക പീഡനം സഹിക്കാനാവാതെ സ്വന്തമായി പ്രതിരോധിക്കാൻ പഠിക്കുന്നവൾ." },
-    { movie: "മുകുന്ദൻ ഉണ്ണി അസോസിയേറ്റ്സ്", hint: "വിജയിക്കാൻ വേണ്ടി യാതൊരു ദയയുമില്ലാതെ എന്ത് ക്രൂരതയും ചെയ്യുന്ന ഒരാൾ." },
-    { movie: "പുരുഷ പ്രേതം", hint: "സർക്കാർ സംവിധാനങ്ങളിലെ അനാസ്ഥ കാരണം ഒരു തെളിവ് നഷ്ടപ്പെടുന്നത്." },
-    { movie: "പാച്ചുവും അത്ഭുതവിളക്കും", hint: "ഒരു അപരിചിതയുടെ ആവശ്യം നിറവേറ്റാൻ അപ്രതീക്ഷിത യാത്ര ചെയ്യുന്ന ഒരാൾ." },
-    { movie: "ആർഡിഎക്സ്", hint: "പഴയകാലത്തെ ശത്രുത കാരണം കുടുംബത്തെ ആക്രമിക്കാൻ വരുന്നവരെ നേരിടുന്നത്." },
-    { movie: "ഫാലിമി", hint: "പലവിധ പ്രശ്നങ്ങളുള്ള ഒരു കുടുംബം ഒരുമിച്ചൊരു ദീർഘദൂര യാത്ര ചെയ്യുന്നത്." },
-    { movie: "ഭ്രമയുഗം", hint: "അധികാരവും ഭയവും ഉപയോഗിച്ച് ആളുകളെ അടിമകളാക്കുന്ന ഒരു പുരാതന കഥ." },
-    { movie: "ആദാമിന്റെ മകൻ അബു", hint: "ജീവിതത്തിലെ ഏറ്റവും വലിയൊരു ആഗ്രഹം നിറവേറ്റാൻ കഷ്ടപ്പെടുന്ന ഒരാൾ." },
-    { movie: "സെല്ലുലോയ്ഡ്", hint: "ചരിത്രത്തിൽ തഴയപ്പെട്ടുപോയ ഒരു കലാകാരന്റെ ജീവിതം പറയുന്ന ചിത്രം." },
-    { movie: "പത്തേമാരി", hint: "ജീവിതകാലം മുഴുവൻ പ്രവാസിയായി ജീവിച്ച് സ്വന്തം കാര്യങ്ങൾ മറന്നുപോയ ഒരാൾ." },
-    { movie: "അയാളും ഞാനും തമ്മിൽ", hint: "ഉത്തരവാദിത്തമില്ലാത്ത ഒരാൾ ഒരു വലിയ തെറ്റിലൂടെ ജീവിതം പഠിക്കുന്നത്." },
-    { movie: "ദൃശ്യം 2", hint: "വർഷങ്ങൾക്ക് ശേഷം പഴയ കേസ് വീണ്ടും അന്വേഷിക്കാൻ പോലീസ് എത്തുന്നത്." },
-    { movie: "കമ്മട്ടിപ്പാടം", hint: "നഗരം വികസിച്ചപ്പോൾ ഒരു പറ്റം ആളുകൾക്ക് സ്വന്തം സ്ഥലം നഷ്ടപ്പെട്ട കഥ." },
-    { movie: "കപ്പേള", hint: "അപരിചിതനായ ഒരാളെ വിശ്വസിച്ച് യാത്രതിരിക്കുന്ന ഒരാൾ അപകടത്തിൽ പെടുന്നത്." },
-    { movie: "ട്രാൻസ്", hint: "വിശ്വാസത്തെ ചൂഷണം ചെയ്ത് കോടികൾ സമ്പാദിക്കുന്ന വലിയൊരു തട്ടിപ്പ്." },
-    { movie: "ചിദംബരം", hint: "ചെയ്യരുതാത്ത ഒരു തെറ്റ് ചെയ്തതിന് ശേഷം ഒരു മനുഷ്യനുണ്ടാകുന്ന കുറ്റബോധം." },
-    { movie: "മതിലുകൾ", hint: "പരസ്പരം കാണാതെ ശബ്ദത്തിലൂടെ മാത്രം ഉണ്ടാകുന്ന വളരെ മനോഹരമായ പ്രണയം." },
-    { movie: "വിധേയൻ", hint: "ഒരാൾ അധികാരമുപയോഗിച്ച് മറ്റൊരാളെ പൂർണ്ണമായി അടിമയാക്കി വെക്കുന്നത്." },
-    { movie: "നിഴൽക്കുത്ത്", hint: "മറ്റൊരാളുടെ ജീവനെടുക്കേണ്ടി വരുന്ന ഒരു ജോലി ചെയ്യുന്ന ആളുടെ മാനസികാവസ്ഥ." },
-    { movie: "പിറവി", hint: "എത്ര കാത്തിരുന്നിട്ടും മടങ്ങിവരാത്ത ഒരാൾക്ക് വേണ്ടിയുള്ള അറ്റമില്ലാത്ത കാത്തിരിപ്പ്." },
-    { movie: "എലിപ്പത്തായം", hint: "മാറുന്ന കാലത്തിനനുസരിച്ച് മാറാൻ തയ്യാറാവാതെ ഒറ്റപ്പെട്ടുപോകുന്ന ഒരാൾ." },
-    { movie: "ചെമ്മീൻ", hint: "സമൂഹത്തിന്റെ അലിഖിത നിയമങ്ങൾ ലംഘിച്ചതിന്റെ പേരിൽ ഉണ്ടാകുന്ന ദുരന്തം." },
-    { movie: "നീലക്കുയിൽ", hint: "പഴയകാലത്തെ വലിയ സാമൂഹിക അസമത്വങ്ങളെക്കുറിച്ച് സംസാരിച്ച ചിത്രം." },
-    { movie: "ഭാർഗ്ഗവീനിലയം", hint: "പേടിപ്പെടുത്തുന്ന ഒരു സ്ഥലത്ത് തനിച്ച് ജീവിക്കാൻ എത്തുന്ന ഒരു കലാകാരൻ." },
-    { movie: "കള്ളൻ പവിത്രൻ", hint: "വളരെ ചെറിയ ഒരു മോഷണം ഒരാളുടെ ജീവിതം പൂർണ്ണമായും മാറ്റുന്നത്." },
-    { movie: "ഒരിടത്ത്", hint: "ഒരു ചെറിയ ഗ്രാമത്തിൽ ആദ്യമായി ഒരു പുതിയ സൗകര്യം വരുമ്പോഴുണ്ടാകുന്ന കോലാഹലങ്ങൾ." },
-    { movie: "അപരൻ", hint: "ഒരേപോലെയുള്ള മുഖം കാരണം നിരപരാധിയായ ഒരാൾ അനുഭവിക്കുന്ന പ്രശ്നങ്ങൾ." },
-    { movie: "ഉത്തരം", hint: "ഒരു വ്യക്തിയുടെ അപ്രതീക്ഷിത ആത്മഹത്യക്ക് പിന്നിലെ കാരണം തേടിയുള്ള യാത്ര." },
-    { movie: "കരിയിലക്കാറ്റുപോലെ", hint: "സംശയത്തിന്റെ നിഴലിൽ നിൽക്കുന്ന ഒത്തിരിപ്പേരുള്ള ഒരു കൊലപാതക അന്വേഷണം." },
-    { movie: "ഈ തണുത്ത വെളുപ്പാൻ കാലത്ത്", hint: "ഒരു പ്രത്യേക രീതിയിൽ തുടർച്ചയായി നടക്കുന്ന കൊലപാതകങ്ങൾ അന്വേഷിക്കുന്നത്." },
-    { movie: "അടിക്കുറിപ്പ്", hint: "ഓർമ്മയില്ലാത്ത ഒരാളെ വെച്ച് നടക്കുന്ന വലിയൊരു നിയമപോരാട്ടം." },
-    { movie: "കൗരവർ", hint: "പഴയകാല ശത്രുത കാരണം കുടുംബത്തിന് വരുന്ന ആപത്തിനെ തടയാൻ ശ്രമിക്കുന്നത്." },
-    { movie: "പിൻഗാമി", hint: "ലഭിച്ച ഒരു പുസ്തകത്തിലെ വിവരങ്ങൾ വെച്ച് പഴയൊരു കൊലപാതകം അന്വേഷിക്കുന്നത്." },
-    { movie: "ചകോരം", hint: "ജീവിതത്തിൽ ഒറ്റപ്പെട്ടുപോയ ഒരാൾ ഒരു പുതിയ ബന്ധത്തിലൂടെ ആശ്വാസം കണ്ടെത്തുന്നത്." },
-    { movie: "സല്ലാപം", hint: "കലയെ സ്നേഹിക്കുന്ന ഒരു ഗ്രാമത്തിലെ പെൺകുട്ടിയുടെ സ്വപ്നങ്ങളും യാഥാർഥ്യവും." },
-    { movie: "ദേശാടനം", hint: "വിശ്വാസങ്ങളുടെ പേരിൽ ഒരു ചെറിയ കുട്ടിക്ക് കുടുംബത്തെ ഉപേക്ഷിക്കേണ്ടി വരുന്നത്." },
-    { movie: "കളിയാട്ടം", hint: "അനാവശ്യമായ സംശയം ഒരാളെ എങ്ങനെ ഏറ്റവും വലിയ ക്രൂരതയിലേക്ക് നയിക്കുന്നു എന്നത്." },
-    { movie: "കാരുണ്യം", hint: "കുടുംബത്തിന്റെ സാമ്പത്തിക പ്രശ്നങ്ങൾ പരിഹരിക്കാൻ ഒരാൾ നൽകുന്ന വലിയ വില." },
-    { movie: "വിസ്മയം", hint: "വളരെ ചെറിയൊരു സ്ഥലത്തർക്കം കോടതിയിലെത്തി വഷളാകുന്നത്." },
-    { movie: "ദോസ്ത്", hint: "രണ്ട് അടുത്ത സുഹൃത്തുക്കൾ ഒരേ വ്യക്തിയെ പ്രണയിക്കുമ്പോഴുണ്ടാകുന്ന പ്രശ്നങ്ങൾ." },
-    { movie: "നന്ദനം", hint: "കടുത്ത വിശ്വാസമുള്ള ഒരാളുടെ ജീവിതത്തിൽ നടക്കുന്ന അവിശ്വസനീയമായ കാര്യങ്ങൾ." },
-    { movie: "മനസ്സിനക്കരെ", hint: "ജീവിതത്തിന്റെ അവസാനകാലത്ത് അപ്രതീക്ഷിതമായി ലഭിക്കുന്ന വലിയൊരു കൂട്ട്." },
-    { movie: "അച്ചുവിന്റെ അമ്മ", hint: "സ്വന്തം ഭൂതകാലം മകളിൽ നിന്നും മറച്ചുവെക്കേണ്ടി വരുന്ന ഒരമ്മയുടെ കഥ." },
-    { movie: "നോട്ട്ബുക്ക്", hint: "ചെറിയ പ്രായത്തിൽ എടുക്കുന്ന ഒരു തെറ്റായ തീരുമാനം ജീവിതം നശിപ്പിക്കുന്നത്." },
-    { movie: "പാലേരി മാണിക്യം", hint: "പതിറ്റാണ്ടുകൾക്ക് മുൻപ് നടന്ന ഒരു രഹസ്യ കൊലപാതകത്തിന്റെ ചുരുളഴിയുന്നത്." },
-    { movie: "ഇന്ത്യൻ റുപ്പി", hint: "കുറുക്കുവഴിയിലൂടെ പണക്കാരനാകാൻ ശ്രമിച്ച് വലിയ അബദ്ധത്തിൽ പെടുന്നത്." },
-    { movie: "മായാനദി", hint: "പോലീസിൽ നിന്നും ഒളിച്ച് നടക്കുന്ന കുറ്റവാളിയുടെ ലക്ഷ്യത്തിലെത്താത്ത പ്രണയം." },
-    { movie: "കുമ്പളങ്ങി നൈറ്റ്സ്", hint: "യാതൊരു ഉത്തരവാദിത്തവുമില്ലാത്ത സഹോദരങ്ങൾ ഒന്നിച്ച് ഒരു വലിയ പ്രശ്നത്തെ നേരിടുന്നത്." },
-    { movie: "മഹേഷിന്റെ പ്രതികാരം", hint: "വളരെ നിസ്സാരമായ ഒരു വഴക്കിന്റെ പേരിൽ ഒരാളെടുക്കുന്ന വലിയ പ്രതിജ്ഞ." },
-    { movie: "മഞ്ഞുമ്മൽ ബോയ്സ്", hint: "ഒരു അവധിക്കാല യാത്ര ആരും ചിന്തിക്കാത്ത വലിയൊരു ദുരന്തമായി മാറുന്നത്." },
-    { movie: "പ്രേമലു", hint: "ഉന്നത പഠനത്തിനായി മറ്റൊരു നഗരത്തിലെത്തുന്ന ഒരാളുടെ ഒരുവശത്ത് നിന്നുള്ള പ്രണയം." },
-    { movie: "ബാംഗ്ലൂർ ഡേയ്സ്", hint: "ജീവിതത്തിലെ പ്രതിസന്ധികളെ സൗഹൃദം കൊണ്ട് മറികടക്കുന്ന കഥ." },
-    { movie: "പ്രേമം", hint: "ഒരാളുടെ ജീവിതത്തിലെ മൂന്ന് വ്യത്യസ്ത കാലഘട്ടങ്ങളിലെ പ്രണയങ്ങൾ." },
-    { movie: "അനിയത്തിപ്രാവ്", hint: "കുടുംബത്തിന്റെ എതിർപ്പ് മറികടന്ന് ഒന്നിക്കാൻ ശ്രമിക്കുന്ന പ്രണയിതാക്കൾ." },
-    { movie: "അച്ഛനെയാണെനിക്കിഷ്ടം", hint: "അച്ഛനും മകനും തമ്മിലുള്ള സുഹൃത്തുക്കളെപ്പോലെയുള്ള സ്നേഹബന്ധം." },
-    { movie: "ഇഷ്ടം", hint: "അച്ഛന്റെ പഴയകാല പ്രണയം സഫലമാക്കി കൊടുക്കാൻ ശ്രമിക്കുന്ന മകൻ." },
-    { movie: "പുലിവാൽ കല്യാണം", hint: "ആളുകൾ മാറിപ്പോകുന്നതുകൊണ്ട് ഉണ്ടാകുന്ന വലിയ പ്രശ്നങ്ങളും തമാശകളും." },
-    { movie: "തുറുപ്പുഗുലാൻ", hint: "അച്ഛന്റെ സ്വത്ത് സംരക്ഷിക്കാൻ മകൻ വേറൊരു പേരിൽ തിരിച്ചെത്തുന്നത്." },
-    { movie: "മേരിക്കുണ്ടൊരു കുഞ്ഞാട്", hint: "ഭയമുള്ള ഒരാൾക്ക് പെട്ടെന്ന് വലിയൊരു ധൈര്യം കിട്ടുന്നതും തുടർന്നുള്ള പ്രശ്നങ്ങളും." },
-    { movie: "ഓർഡിനറി", hint: "ഒരു സ്ഥിരം യാത്രക്കിടയിൽ അപ്രതീക്ഷിതമായി നടക്കുന്ന ഒരു അപകടം." },
-    { movie: "മൈ ബോസ്", hint: "ജോലി സംരക്ഷിക്കാൻ വേണ്ടി കള്ളം പറഞ്ഞ് സ്വന്തം നാട്ടിലേക്ക് വരുന്ന കഥ." },
-    { movie: "റോമൻസ്", hint: "വളരെ മോശം പശ്ചാത്തലമുള്ള രണ്ടുപേർ അബദ്ധത്തിൽ ദൈവതുല്യരായി മാറുന്നത്." },
-    { movie: "സൗണ്ട് തോമ", hint: "ശാരീരിക ബുദ്ധിമുട്ടുള്ള ഒരാളും പണത്തോട് അത്യാർത്തിയുള്ള അച്ഛനും തമ്മിലുള്ള പ്രശ്നങ്ങൾ." },
-    { movie: "റിംഗ് മാസ്റ്റർ", hint: "മൃഗങ്ങളെ പരിശീലിപ്പിക്കുന്ന ഒരാളും സിനിമാരംഗവും തമ്മിലുള്ള ബന്ധം." },
-    { movie: "ടു കൺട്രീസ്", hint: "പണത്തിന് വേണ്ടി വിദേശിയായ ഒരാളെ വിവാഹം കഴിച്ചുണ്ടാകുന്ന അബദ്ധങ്ങൾ." },
-    { movie: "കട്ടപ്പനയിലെ ഋത്വിക് റോഷൻ", hint: "യാതൊരു യോഗ്യതയുമില്ലെങ്കിലും വലിയ മോഹങ്ങൾ വെച്ചുപുലർത്തുന്ന ഒരാൾ." },
-    { movie: "ആട് ഒരു ഭീകരജീവിയാണ്", hint: "ഒരു ചെറിയ സമ്മാനം വലിയൊരു ഗുണ്ടാസംഘത്തിന് എങ്ങനെ ബാധ്യതയാകുന്നു എന്ന് കാണിക്കുന്ന കോമഡി." },
-    { movie: "ആട് 2", hint: "സാമ്പത്തിക പ്രതിസന്ധി മറികടക്കാൻ അബദ്ധത്തിൽ ഒരു മോഷണശ്രമത്തിൽ പങ്കുചേരുന്നത്." },
-    { movie: "ജന ഗണ മന", hint: "രാജ്യത്തെ മുഴുവൻ നടുക്കിയ ഒരു സംഭവത്തിന്റെ പിന്നിലെ യഥാർത്ഥ ലക്ഷ്യങ്ങൾ." },
-    { movie: "ജാൻ എ മൻ", hint: "ഒരു ദുഃഖകരമായ ചടങ്ങും ഒരു ആഘോഷവും ഒരേസമയം നടക്കുമ്പോഴുണ്ടാകുന്ന തമാശകൾ." }
+    // --- MALAYALAM HITS (MALAYALAM NAMES & MALAYALAM HINTS) ---
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "മണിച്ചിത്രത്താഴ്", hint: "പഴയൊരു വിശ്വാസവും മനഃശാസ്ത്രവും തമ്മിലുള്ള വലിയൊരു ഏറ്റുമുട്ടൽ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ദൃശ്യം", hint: "കുടുംബത്തെ രക്ഷിക്കാൻ വേണ്ടി വളരെ സമർത്ഥമായി ഒരുക്കുന്ന വലിയൊരു കള്ളം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "സ്ഫടികം", hint: "അച്ഛന്റെ കടുത്ത ചിട്ടകൾ കാരണം വഴിമാറി നടക്കുന്ന മകന്റെ സംഘർഷം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ആവേശം", hint: "കോളേജ് കുട്ടികൾക്ക് രക്ഷകനായി എത്തുന്ന വിചിത്ര സ്വഭാവമുള്ള ഒരു ഗുണ്ടാ നേതാവ്." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "മഞ്ഞുമ്മൽ ബോയ്സ്", hint: "ഒരു അവധിക്കാല യാത്രയിൽ അപ്രതീക്ഷിതമായി നടക്കുന്ന അത്യന്തം അപകടകരമായ ഒരു രക്ഷാപ്രവർത്തനം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "പ്രേമലു", hint: "മറ്റൊരു നഗരത്തിൽ പഠിക്കാനെത്തുന്ന യുവാവിന്റെ രസകരമായ ഒരുവശം മാത്രമുള്ള പ്രണയം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "കുമ്പളങ്ങി നൈറ്റ്സ്", hint: "തമ്മിൽ ചേർച്ചയില്ലാത്ത നാല് സഹോദരങ്ങൾ ഒന്നിച്ച് ഒരു വലിയ പ്രശ്നത്തെ നേരിടുന്നത്." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "പ്രേമം", hint: "ഒരാളുടെ ജീവിതത്തിലെ മൂന്ന് വ്യത്യസ്ത ഘട്ടങ്ങളിലൂടെ കടന്നുപോകുന്ന പ്രണയകഥകൾ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ബാംഗ്ലൂർ ഡേയ്സ്", hint: "സ്വപ്നങ്ങൾ തേടി അന്യനഗരത്തിലെത്തുന്ന മൂന്ന് കസിൻസിന്റെ ജീവിതവും സൗഹൃദവും." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ലൂസിഫർ", hint: "അധികാരത്തിന് വേണ്ടിയുള്ള കടുത്ത രാഷ്ട്രീയ പോരാട്ടങ്ങളും പിന്നാമ്പുറത്തെ കറുത്ത കളികളും." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "കിരീടം", hint: "സാഹചര്യങ്ങൾ കാരണം സ്വന്തം സ്വപ്നങ്ങൾ നഷ്ടപ്പെട്ട് ക്രിമിനലായി മാറേണ്ടി വന്ന ഒരാൾ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ദേവാസുരം", hint: "അഹങ്കാരിയായ ഒരു തറവാടിയുടെ പതനവും തുടർന്നുള്ള തിരിച്ചറിവുകളും." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "യോദ്ധാ", hint: "അന്യനാട്ടിൽ ഒരു കൊച്ചു കുട്ടിയെ രക്ഷിക്കാൻ നിയോഗിക്കപ്പെടുന്ന ആയോധന അഭ്യാസി." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "കിലുക്കം", hint: "ഒരു ടൂറിസ്റ്റ് കേന്ദ്രത്തിൽ വെച്ച് ഓർമ്മ നഷ്ടപ്പെട്ടതായി അഭിനയിക്കുന്ന പെൺകുട്ടി." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "സന്ദേശം", hint: "വ്യത്യസ്ത രാഷ്ട്രീയ പാർട്ടികളിൽ വിശ്വസിക്കുന്ന സഹോദരങ്ങൾ കാരണം തകരുന്ന കുടുംബം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "നാടോടിക്കാറ്റ്", hint: "തട്ടിപ്പിൽപ്പെട്ട് ലക്ഷ്യസ്ഥാനം മാറിപ്പോകുന്ന രണ്ട് തൊഴിൽരഹിതരായ സുഹൃത്തുക്കൾ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ഇൻ ഹരിഹർ നഗർ", hint: "നാല് സുഹൃത്തുക്കൾ ചേർന്ന് ഒരു പെൺകുട്ടിയെ ആകർഷിക്കാൻ ശ്രമിച്ച് ക്രൈമിൽ ചെന്ന് ചാടുന്നത്." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "പഞ്ചാബി ഹൗസ്", hint: "കടത്തിൽ നിന്നും രക്ഷപ്പെടാൻ ഊമയായി അഭിനയിക്കേണ്ടി വരുന്ന യുവാവിന്റെ അവസ്ഥ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "മീശമാധവൻ", hint: "ഒരു ഗ്രാമത്തിൽ സ്വന്തം സാമർത്ഥ്യം കൊണ്ട് ജീവിക്കുന്ന ഒരാളും അവിടുത്തെ തർക്കങ്ങളും." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "സിഐഡി മൂസ", hint: "സ്വകാര്യ ഡിറ്റക്ടീവാകാൻ കൊതിക്കുന്ന ഒരാളുടെ അബദ്ധങ്ങൾ നിറഞ്ഞ അന്വേഷണങ്ങൾ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ഭ്രമയുഗം", hint: "ഒരു പഴയ മാളികയിൽ അധികാരവും ഭയവും കാണിച്ച് മനുഷ്യരെ പകിടകളിയിലെ കരുക്കളാക്കുന്നത്." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ആടുജീവിതം", hint: "വിദേശത്ത് എത്തിപ്പെട്ട് ക്രൂരമായ സാഹചര്യങ്ങളിൽ ഒറ്റപ്പെട്ടുപോകുന്ന അതിജീവന കഥ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "2018", hint: "ഒരു നാട് മുഴുവൻ വിറങ്ങലിച്ചുപോയ പ്രകൃതിദുരന്തത്തെ ജനങ്ങൾ ഒന്നിച്ച് നേരിടുന്നത്." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "അയ്യപ്പനും കോശിയും", hint: "നിയമപാലകനും മുൻ സൈനികനും തമ്മിലുള്ള കടുത്ത ഈഗോയും അഭിമാന പോരാട്ടവും." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "മിന്നൽ മുരളി", hint: "അപ്രതീക്ഷിതമായി ഒരു അത്ഭുത ശക്തി ലഭിക്കുന്ന രണ്ട് പേരുടെ വൈരുദ്ധ്യം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "രോമാഞ്ചം", hint: "ബാച്ചിലേഴ്സ് താമസിക്കുന്ന മുറിയിൽ നടക്കുന്ന അസ്വാഭാവിക സംഭവങ്ങളും ഭയവും." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ഉസ്താദ് ഹോട്ടൽ", hint: "ഭക്ഷണത്തിലൂടെ മനുഷ്യസ്നേഹത്തിന്റെ വലിയ പാഠങ്ങൾ പഠിക്കുന്ന യുവാവിന്റെ കഥ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "മഹേഷിന്റെ പ്രതികാരം", hint: "ഒരു ചെറിയ നാണക്കേടിന് പകരം വീട്ടാൻ വേണ്ടി ഒരാൾ എടുക്കുന്ന പ്രതിജ്ഞ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ആട് ഒരു ഭീകരജീവിയാണ്", hint: "ലഭിച്ച ഒരു ചെറിയ സമ്മാനം കാരണം ഒരു കൂട്ടം ആളുകൾ പെട്ടുപോകുന്ന വലിയ അബദ്ധങ്ങൾ." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "നേര്", hint: "നീതി കിട്ടില്ലെന്ന് ഉറപ്പായ ഒരു കേസിൽ സത്യം പുറത്തുകൊണ്ടുവരാൻ നടത്തുന്ന പോരാട്ടം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "എആർഎം", hint: "തലമുറകളിലൂടെ കൈമാറിവരുന്ന ഒരു നിധി സംരക്ഷിക്കാൻ പോരാടുന്നവരുടെ ചരിത്രം." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "കിഷ്കിന്ധാ കാണ്ഡം", hint: "കാണാതായ ഒരു വസ്തുവും ഓർമ്മക്കുറവുള്ള ഒരാളും തമ്മിലുള്ള ദുരൂഹത." },
+    { cat: "MALAYALAM_HITS", lang: "ML", movie: "ടർബോ", hint: "നാട്ടിൻപുറത്തുകാരനായ ഒരാൾ വലിയൊരു സാമ്പത്തിക അധോലോകത്തിൽ ചെന്ന് പെടുന്നത്." },
+
+    // --- ENGLISH / HOLLYWOOD HITS (ENGLISH NAMES & ENGLISH HINTS) ---
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Titanic", hint: "A tragic romance set aboard a doomed luxury voyage in historical waters." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Avatar", hint: "An outsider joins a native alien civilization to defend their sacred ecosystem." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Inception", hint: "A team of covert operatives infiltrates human subconscious to plant ideas." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Interstellar", hint: "An astronaut travels through a wormhole in space to save a dying humanity." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "The Dark Knight", hint: "A masked vigilante faces an agent of pure chaos seeking to corrupt a city." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Avengers: Endgame", hint: "Defeated heroes assemble across timelines to undo a catastrophic cosmic snap." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Harry Potter", hint: "An orphaned boy attends a magical academy and battles a dark dark sorcerer." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Jurassic Park", hint: "A high-tech theme park of cloned prehistoric predators experiences disaster." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "The Lion King", hint: "An exiled prince journeys back to reclaim his royal destiny from an uncle." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Gladiator", hint: "A betrayed general is forced into arena combat to avenge his murdered family." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Home Alone", hint: "A clever young kid defends his suburban house from two bungling burglars." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Oppenheimer", hint: "The moral and political aftermath of developing history's deadliest weapon." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Spider-Man", hint: "A high school student gets bitten by an insect and embraces great responsibility." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "The Matrix", hint: "A computer hacker discovers reality is an elaborate simulated prison." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Top Gun: Maverick", hint: "A veteran naval aviator trains an elite detachment for an impossible aerial strike." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Deadpool & Wolverine", hint: "Two contrasting comic antiheroes team up reluctantly across the multiverse." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Inside Out", hint: "Anthropomorphic core emotions navigate the complex growing pains of a young girl." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "John Wick", hint: "A retired legendary assassin comes back for revenge over a personal loss." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "Joker", hint: "A marginalized party clown descends into madness and sparks an urban uprising." },
+    { cat: "ENGLISH_HITS", lang: "EN", movie: "The Lord of the Rings", hint: "A perilous quest across fantasy realms to destroy an all-powerful cursed ring." }
   ];
 
-  // GAME ENGINE STATE
-  let gameMode = 'OFFLINE'; // 'OFFLINE' or 'ONLINE'
+  // -------------------------------------------------------------
+  // 3. ENGINE STATE & CONTROLS
+  // -------------------------------------------------------------
+  let gameMode = 'OFFLINE';
   let peer = null;
   let myName = "";
   let roomCode = "";
   let isHost = false;
   let connections = [];
   let hostConn = null;
+
   let offlinePlayers = [];
   let offlineIndex = 0;
-  let timerInterval = null;
-  let timeLeft = 60;
+  
+  let turnTimeLeft = 60;
+  let turnTimerInterval = null;
+  let votingTimerInterval = null;
+  let votingTimeLeft = 60;
+  let hasVoted = false;
 
   let gameState = {
     status: 'LOBBY',
+    category: 'MALAYALAM_HITS',
     players: {},
     movie: '',
     hint: '',
+    lang: 'ML',
     imposter: '',
     currentRound: 1,
     turnIndex: 0,
@@ -665,7 +565,7 @@
     }
   }
 
-  // --- OFFLINE (PASS THE PHONE) LOGIC ---
+  // --- PASS THE PHONE (OFFLINE) ---
   function addOfflinePlayer() {
     const input = document.getElementById('offline-player-input');
     const name = input.value.trim();
@@ -684,23 +584,32 @@
   function renderOfflinePlayerList() {
     const list = document.getElementById('offline-player-list');
     list.innerHTML = offlinePlayers.map(p => `
-      <span class="player-tag">
-        ${p} <span class="remove" onclick="removeOfflinePlayer('${p}')">&times;</span>
-      </span>
+      <span class="player-tag">${p} <span class="remove" onclick="removeOfflinePlayer('${p}')">&times;</span></span>
     `).join('');
   }
 
-  function startOfflineGame() {
-    if (offlinePlayers.length < 3) return alert("കുറഞ്ഞത് 3 കളിക്കാരെ ചേർക്കുക!");
+  function getFilteredMovie(cat) {
+    let pool = movieDatabase;
+    if (cat && cat !== 'ALL') {
+      pool = movieDatabase.filter(m => m.cat === cat);
+    }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
 
-    const selected = movieDatabase[Math.floor(Math.random() * movieDatabase.length)];
+  function startOfflineGame() {
+    if (offlinePlayers.length < 3) return alert("Please add at least 3 players!");
+
+    const selectedCat = document.getElementById('offline-category-select').value;
+    const item = getFilteredMovie(selectedCat);
     const imposter = offlinePlayers[Math.floor(Math.random() * offlinePlayers.length)];
 
     gameState = {
       status: 'REVEAL',
+      category: selectedCat,
       players: {},
-      movie: selected.movie,
-      hint: selected.hint,
+      movie: item.movie,
+      hint: item.hint,
+      lang: item.lang,
       imposter: imposter,
       currentRound: 1,
       turnIndex: 0,
@@ -716,7 +625,7 @@
   function setupOfflineRevealStep() {
     showScreen('screen-reveal');
     document.getElementById('reveal-room-code').style.display = 'none';
-    document.getElementById('reveal-pass-instruction').innerText = "ഫോൺ രഹസ്യമായി അടുത്ത ആൾക്ക് നൽകുക";
+    document.getElementById('reveal-pass-instruction').innerText = "Pass the phone secretly to the next player";
 
     const targetPlayer = offlinePlayers[offlineIndex];
     document.getElementById('offline-privacy-box').style.display = 'block';
@@ -725,25 +634,41 @@
   }
 
   function offlineRevealCard() {
+    soundChime();
     const targetPlayer = offlinePlayers[offlineIndex];
     const isImposter = (targetPlayer === gameState.imposter);
 
     document.getElementById('offline-privacy-box').style.display = 'none';
     document.getElementById('card-content-wrapper').style.display = 'block';
 
+    const secretEl = document.getElementById('role-secret');
+    const descEl = document.getElementById('role-desc');
+
+    if (gameState.lang === 'ML') {
+      secretEl.classList.add('ml-text');
+      descEl.classList.add('ml-text');
+    } else {
+      secretEl.classList.remove('ml-text');
+      descEl.classList.remove('ml-text');
+    }
+
     if (isImposter) {
-      document.getElementById('role-title').innerText = `${targetPlayer}, നിങ്ങൾ കള്ളൻ (Imposter) ആണ്!`;
-      document.getElementById('role-secret').innerText = "സൂചന: " + gameState.hint;
-      document.getElementById('role-desc').innerText = "സിനിമ ഏതാണെന്ന് പിടികൊടുക്കാതെ 3 റൗണ്ട് സംസാരിക്കുക!";
+      document.getElementById('role-title').innerText = `${targetPlayer.toUpperCase()}, YOU ARE THE IMPOSTER!`;
+      secretEl.innerText = (gameState.lang === 'ML' ? "സൂചന: " : "Clue: ") + gameState.hint;
+      descEl.innerText = gameState.lang === 'ML' 
+        ? "സിനിമ ഏതാണെന്ന് പിടികൊടുക്കാതെ എല്ലാവരുടേയും കൂടെ സംസാരിച്ച് പിടിച്ചുനിൽക്കുക!" 
+        : "Bluff your way through 3 discussion rounds without giving yourself away!";
       document.getElementById('skip-movie-btn').style.display = 'none';
     } else {
-      document.getElementById('role-title').innerText = `${targetPlayer}, നിങ്ങൾ സാധാരണ കളിക്കാരനാണ്`;
-      document.getElementById('role-secret').innerText = gameState.movie;
-      document.getElementById('role-desc').innerText = "സിനിമയുടെ പേര് നേരിട്ട് പറയാതെ ചെറിയ സൂചനകൾ നൽകുക!";
+      document.getElementById('role-title').innerText = `${targetPlayer.toUpperCase()}, YOU ARE INNOCENT`;
+      secretEl.innerText = gameState.movie;
+      descEl.innerText = gameState.lang === 'ML'
+        ? "സിനിമയുടെ പേര് നേരിട്ട് പറയാതെ ചെറിയ സൂചനകൾ നൽകുക!"
+        : "Give subtle hints without revealing the movie title directly!";
       document.getElementById('skip-movie-btn').style.display = 'block';
     }
 
-    document.getElementById('ready-btn').innerText = (offlineIndex < offlinePlayers.length - 1) ? "മനസ്സിലായി (അടുത്ത ആൾക്ക് നൽകുക)" : "എല്ലാവരും കണ്ടു (കളി തുടങ്ങാം)";
+    document.getElementById('ready-btn').innerText = (offlineIndex < offlinePlayers.length - 1) ? "Got It (Pass to Next)" : "All Players Ready (Start Match)";
   }
 
   function handleReadyAction() {
@@ -759,7 +684,7 @@
     }
   }
 
-  // --- ONLINE (PEERJS) LOGIC ---
+  // --- ONLINE MULTIPLAYER (PEERJS) ---
   function generateRoomCode() {
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let code = "";
@@ -769,16 +694,17 @@
 
   function createRoom() {
     myName = document.getElementById('username-input').value.trim();
-    if (!myName) return alert("ദയവായി നിങ്ങളുടെ പേര് നൽകുക!");
+    if (!myName) return alert("Please enter your name!");
 
     roomCode = generateRoomCode();
     isHost = true;
 
-    const peerId = "scm-vintage-" + roomCode.toLowerCase();
+    const peerId = "scm-elite-" + roomCode.toLowerCase();
     peer = new Peer(peerId);
 
     peer.on('open', () => {
       gameState.players[myName] = { ready: false };
+      gameState.category = document.getElementById('online-category-select').value;
       document.getElementById('display-room-code').innerText = "ROOM: " + roomCode;
       document.getElementById('reveal-room-code').innerText = "ROOM: " + roomCode;
       document.getElementById('start-game-btn').style.display = 'block';
@@ -791,24 +717,22 @@
       conn.on('data', data => handleHostIncomingData(data, conn));
     });
 
-    peer.on('error', err => {
-      alert("റൂം സൃഷ്ടിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക!");
-    });
+    peer.on('error', () => alert("Could not create room. Please try again!"));
   }
 
   function joinRoom() {
     myName = document.getElementById('username-input').value.trim();
     const code = document.getElementById('roomcode-input').value.trim().toUpperCase();
 
-    if (!myName) return alert("ദയവായി പേര് നൽകുക!");
-    if (code.length !== 4) return alert("4 അക്ഷരമുള്ള റൂം കോഡ് നൽകുക!");
+    if (!myName) return alert("Please enter your name!");
+    if (code.length !== 4) return alert("Enter valid 4-letter room code!");
 
     roomCode = code;
     isHost = false;
 
     peer = new Peer();
     peer.on('open', () => {
-      const hostPeerId = "scm-vintage-" + roomCode.toLowerCase();
+      const hostPeerId = "scm-elite-" + roomCode.toLowerCase();
       hostConn = peer.connect(hostPeerId);
 
       hostConn.on('open', () => {
@@ -819,7 +743,7 @@
       });
 
       hostConn.on('data', data => handleClientIncomingData(data));
-      hostConn.on('error', () => alert("റൂമിൽ കയറാൻ സാധിച്ചില്ല. കോഡ് പരിശോധിക്കുക!"));
+      hostConn.on('error', () => alert("Failed to connect to room. Verify code!"));
     });
   }
 
@@ -847,12 +771,16 @@
     } else if (data.type === 'SKIP_TURN') {
       const pList = Object.keys(gameState.players);
       const active = pList[gameState.turnIndex];
-      gameState.chat.push({ user: active, round: gameState.currentRound, text: "(റൗണ്ട് സ്കിപ്പ് ചെയ്തു)" });
+      gameState.chat.push({ user: active, round: gameState.currentRound, text: "(Passed Turn)" });
       advanceTurn();
+    } else if (data.type === 'SKIP_ALL_ROUNDS') {
+      gameState.status = 'VOTING';
+      broadcastState();
     } else if (data.type === 'CHANGE_MOVIE') {
-      const selected = movieDatabase[Math.floor(Math.random() * movieDatabase.length)];
-      gameState.movie = selected.movie;
-      gameState.hint = selected.hint;
+      const item = getFilteredMovie(gameState.category);
+      gameState.movie = item.movie;
+      gameState.hint = item.hint;
+      gameState.lang = item.lang;
       for (let p in gameState.players) gameState.players[p].ready = false;
       broadcastState();
     } else if (data.type === 'RESTART_GAME') {
@@ -896,16 +824,17 @@
 
   function hostStartGame() {
     const pList = Object.keys(gameState.players);
-    if (pList.length < 3) return alert("കുറഞ്ഞത് 3 കളിക്കാർ വേണം!");
+    if (pList.length < 3) return alert("Need at least 3 players to start!");
 
-    const selected = movieDatabase[Math.floor(Math.random() * movieDatabase.length)];
+    const item = getFilteredMovie(gameState.category);
     const imposter = pList[Math.floor(Math.random() * pList.length)];
 
     for (let p in gameState.players) gameState.players[p].ready = false;
 
     gameState.status = 'REVEAL';
-    gameState.movie = selected.movie;
-    gameState.hint = selected.hint;
+    gameState.movie = item.movie;
+    gameState.hint = item.hint;
+    gameState.lang = item.lang;
     gameState.imposter = imposter;
     gameState.currentRound = 1;
     gameState.turnIndex = 0;
@@ -921,21 +850,36 @@
     document.getElementById('offline-privacy-box').style.display = 'none';
     document.getElementById('card-content-wrapper').style.display = 'block';
 
+    const secretEl = document.getElementById('role-secret');
+    const descEl = document.getElementById('role-desc');
+
+    if (gameState.lang === 'ML') {
+      secretEl.classList.add('ml-text');
+      descEl.classList.add('ml-text');
+    } else {
+      secretEl.classList.remove('ml-text');
+      descEl.classList.remove('ml-text');
+    }
+
     const isImposter = (myName === gameState.imposter);
     if (isImposter) {
-      document.getElementById('role-title').innerText = "നിങ്ങൾ ഒരു ഇമ്പോസ്റ്റർ ആണ് (കള്ളൻ)!";
-      document.getElementById('role-secret').innerText = "സൂചന: " + gameState.hint;
-      document.getElementById('role-desc').innerText = "സിനിമയുടെ പേര് ആർക്കും വിട്ടുകൊടുക്കാതെ 3 റൗണ്ട് സംസാരിക്കുക!";
+      document.getElementById('role-title').innerText = "YOU ARE THE IMPOSTER!";
+      secretEl.innerText = (gameState.lang === 'ML' ? "സൂചന: " : "Clue: ") + gameState.hint;
+      descEl.innerText = gameState.lang === 'ML'
+        ? "സിനിമ ഏതാണെന്ന് പിടികൊടുക്കാതെ എല്ലാവരുടേയും കൂടെ സംസാരിച്ച് പിടിച്ചുനിൽക്കുക!"
+        : "Bluff your way through 3 discussion rounds without giving yourself away!";
       document.getElementById('skip-movie-btn').style.display = 'none';
     } else {
-      document.getElementById('role-title').innerText = "നിങ്ങൾ സാധാരണ പ്ലെയർ ആണ്";
-      document.getElementById('role-secret').innerText = gameState.movie;
-      document.getElementById('role-desc').innerText = "സിനിമയുടെ പേര് നേരിട്ട് പറയാതെ സൂചനകൾ മാത്രം കൊടുക്കുക!";
+      document.getElementById('role-title').innerText = "YOU ARE INNOCENT";
+      secretEl.innerText = gameState.movie;
+      descEl.innerText = gameState.lang === 'ML'
+        ? "സിനിമയുടെ പേര് നേരിട്ട് പറയാതെ ചെറിയ സൂചനകൾ നൽകുക!"
+        : "Give subtle hints without revealing the movie title directly!";
       document.getElementById('skip-movie-btn').style.display = 'block';
     }
 
     const isReady = gameState.players[myName]?.ready;
-    document.getElementById('ready-btn').innerText = "ക്ലൂ റൗണ്ടിന് തയ്യാറാണ്";
+    document.getElementById('ready-btn').innerText = "Ready for Clue Rounds";
     document.getElementById('ready-btn').style.display = isReady ? 'none' : 'block';
     document.getElementById('waiting-ready-msg').style.display = isReady ? 'block' : 'none';
   }
@@ -945,15 +889,31 @@
     else hostConn.send({ type: 'READY', name: myName });
   }
 
-  // --- COMMON GAMEPLAY (CHAT / VOTING / RESULTS) ---
+  // --- CLUE CHAT / TIMERS ---
   function startChatScreen() {
     gameState.status = 'CHAT';
     renderChatScreen();
   }
 
+  function startTurnCountdown() {
+    if (turnTimerInterval) clearInterval(turnTimerInterval);
+    turnTimeLeft = 60;
+    document.getElementById('turn-timer').innerText = `⏱️ ${turnTimeLeft}s`;
+
+    turnTimerInterval = setInterval(() => {
+      turnTimeLeft--;
+      document.getElementById('turn-timer').innerText = `⏱️ ${turnTimeLeft}s`;
+      if (turnTimeLeft <= 5 && turnTimeLeft > 0) soundTick();
+      if (turnTimeLeft <= 0) {
+        clearInterval(turnTimerInterval);
+        skipCurrentTurn();
+      }
+    }, 1000);
+  }
+
   function renderChatScreen() {
     showScreen('screen-chat');
-    document.getElementById('round-indicator').innerText = `റൗണ്ട് ${gameState.currentRound} / 3`;
+    document.getElementById('round-indicator').innerText = `Round ${gameState.currentRound} / 3`;
 
     const playerList = Object.keys(gameState.players);
     const activePlayer = playerList[gameState.turnIndex];
@@ -965,21 +925,25 @@
     `).join('');
     chatBox.scrollTop = chatBox.scrollHeight;
 
+    document.getElementById('host-skip-all-btn').style.display = (gameMode === 'OFFLINE' || isHost) ? 'block' : 'none';
+
     if (gameMode === 'ONLINE') {
       const isMyTurn = (myName === activePlayer);
       document.getElementById('clue-input').disabled = !isMyTurn;
       document.getElementById('clue-btn').disabled = !isMyTurn;
-      document.getElementById('clue-input').placeholder = isMyTurn ? "നിങ്ങളുടെ ക്ലൂ ഇവിടെ ടൈപ്പ് ചെയ്യുക..." : `${activePlayer} സംസാരിക്കുന്നു...`;
+      document.getElementById('clue-input').placeholder = isMyTurn ? "Type clue or speak aloud..." : `Waiting for ${activePlayer}...`;
     } else {
       document.getElementById('clue-input').disabled = false;
       document.getElementById('clue-btn').disabled = false;
-      document.getElementById('clue-input').placeholder = `${activePlayer} ക്ലൂ പറയുക/ടൈപ്പ് ചെയ്യുക...`;
+      document.getElementById('clue-input').placeholder = `${activePlayer}: Type or say clue...`;
     }
+
+    startTurnCountdown();
   }
 
   function sendClue() {
     const input = document.getElementById('clue-input');
-    const text = input.value.trim() || "(സംസാരിച്ചു)";
+    const text = input.value.trim() || "(Gave Verbal Clue)";
     const playerList = Object.keys(gameState.players);
     const activePlayer = playerList[gameState.turnIndex];
 
@@ -994,20 +958,31 @@
   }
 
   function skipCurrentTurn() {
-    if (confirm("ഈ ഊഴം സ്കിപ്പ് ചെയ്യണോ?")) {
+    if (turnTimerInterval) clearInterval(turnTimerInterval);
+    if (gameMode === 'OFFLINE') {
+      const playerList = Object.keys(gameState.players);
+      const active = playerList[gameState.turnIndex];
+      gameState.chat.push({ user: active, round: gameState.currentRound, text: "(Passed Turn)" });
+      advanceTurn();
+    } else {
+      if (isHost) handleHostIncomingData({ type: 'SKIP_TURN' });
+      else hostConn.send({ type: 'SKIP_TURN' });
+    }
+  }
+
+  function skipAllRoundsToVote() {
+    if (confirm("Skip all remaining clue rounds and jump straight to voting?")) {
+      if (turnTimerInterval) clearInterval(turnTimerInterval);
       if (gameMode === 'OFFLINE') {
-        const playerList = Object.keys(gameState.players);
-        const active = playerList[gameState.turnIndex];
-        gameState.chat.push({ user: active, round: gameState.currentRound, text: "(റൗണ്ട് സ്കിപ്പ് ചെയ്തു)" });
-        advanceTurn();
+        startVotingPhase();
       } else {
-        if (isHost) handleHostIncomingData({ type: 'SKIP_TURN' });
-        else hostConn.send({ type: 'SKIP_TURN' });
+        if (isHost) handleHostIncomingData({ type: 'SKIP_ALL_ROUNDS' });
       }
     }
   }
 
   function advanceTurn() {
+    if (turnTimerInterval) clearInterval(turnTimerInterval);
     const playerList = Object.keys(gameState.players);
     let nextTurn = gameState.turnIndex + 1;
     let nextRound = gameState.currentRound;
@@ -1027,11 +1002,12 @@
   }
 
   function requestMovieChange() {
-    if (confirm("ഈ സിനിമ അറിയില്ലേ? പുതിയ സിനിമ തിരഞ്ഞെടുക്കട്ടെ?")) {
+    if (confirm("Don't know this movie? Pick a new random movie for everyone?")) {
       if (gameMode === 'OFFLINE') {
-        const selected = movieDatabase[Math.floor(Math.random() * movieDatabase.length)];
-        gameState.movie = selected.movie;
-        gameState.hint = selected.hint;
+        const item = getFilteredMovie(gameState.category);
+        gameState.movie = item.movie;
+        gameState.hint = item.hint;
+        gameState.lang = item.lang;
         offlineIndex = 0;
         setupOfflineRevealStep();
       } else {
@@ -1042,7 +1018,9 @@
   }
 
   function requestGameRestart() {
-    if (confirm("കളി പൂർണ്ണമായി നിർത്തി തുടക്കത്തിലേക്ക് മടങ്ങണോ?")) {
+    if (confirm("Restart game and return to lobby?")) {
+      if (turnTimerInterval) clearInterval(turnTimerInterval);
+      if (votingTimerInterval) clearInterval(votingTimerInterval);
       if (gameMode === 'OFFLINE') {
         showScreen('screen-offline-setup');
       } else {
@@ -1052,46 +1030,62 @@
     }
   }
 
+  // --- VOTING PHASE ---
   function startVotingPhase() {
     gameState.status = 'VOTING';
-    if (gameMode === 'OFFLINE') {
-      renderVotingScreen();
-    } else {
-      broadcastState();
-    }
+    hasVoted = false;
+    if (gameMode === 'OFFLINE') renderVotingScreen();
+    else broadcastState();
   }
 
   function renderVotingScreen() {
     showScreen('screen-voting');
-    const playerList = Object.keys(gameState.players);
+    const otherPlayers = Object.keys(gameState.players).filter(p => gameMode === 'OFFLINE' || p !== myName);
     const voteBox = document.getElementById('vote-options');
 
-    voteBox.innerHTML = playerList.map(p => `
-      <label style="display:flex; align-items:center; gap:10px; margin: 10px 0; cursor:pointer; background:#221811; padding:8px 12px; border-radius:6px; border:1px solid #4a3424;">
-        <input type="radio" name="vote" value="${p}" style="width: auto; margin:0;" /> <span style="font-size:1.05rem;">${p}</span>
+    voteBox.innerHTML = otherPlayers.map(p => `
+      <label style="display:flex; align-items:center; gap:10px; margin: 10px 0; cursor:pointer; background:#1c130d; padding:10px 14px; border-radius:6px; border:1px solid #4a3424;">
+        <input type="radio" name="vote" value="${p}" style="width: auto; margin:0;" ${hasVoted ? 'disabled' : ''} /> 
+        <span style="font-size:1rem; font-weight:600;">${p}</span>
       </label>
     `).join('');
 
-    timeLeft = 60;
-    document.getElementById('timer').innerText = timeLeft + "s";
-    if (timerInterval) clearInterval(timerInterval);
+    const submitBtn = document.getElementById('submit-vote-btn');
+    if (hasVoted) {
+      submitBtn.disabled = true;
+      submitBtn.innerText = "✓ Vote Registered (Waiting for others...)";
+    } else {
+      submitBtn.disabled = false;
+      submitBtn.innerText = "Submit Final Vote";
+    }
 
-    timerInterval = setInterval(() => {
-      timeLeft--;
-      document.getElementById('timer').innerText = timeLeft + "s";
-      if (timeLeft <= 0) {
-        clearInterval(timerInterval);
-        castVote();
-      }
-    }, 1000);
+    if (!votingTimerInterval) {
+      votingTimeLeft = 60;
+      document.getElementById('timer').innerText = votingTimeLeft + "s";
+      votingTimerInterval = setInterval(() => {
+        votingTimeLeft--;
+        document.getElementById('timer').innerText = votingTimeLeft + "s";
+        if (votingTimeLeft <= 5 && votingTimeLeft > 0) soundTick();
+        if (votingTimeLeft <= 0) {
+          clearInterval(votingTimerInterval);
+          votingTimerInterval = null;
+          autoFinalizeVotes();
+        }
+      }, 1000);
+    }
   }
 
   function castVote() {
-    if (timerInterval) clearInterval(timerInterval);
     const selected = document.querySelector('input[name="vote"]:checked');
-    const votedPlayer = selected ? selected.value : Object.keys(gameState.players)[0];
+    if (!selected) return alert("Select a player to cast your vote!");
+
+    hasVoted = true;
+    const votedPlayer = selected.value;
+    renderVotingScreen();
 
     if (gameMode === 'OFFLINE') {
+      clearInterval(votingTimerInterval);
+      votingTimerInterval = null;
       renderResultsScreen(votedPlayer);
     } else {
       if (isHost) handleHostIncomingData({ type: 'VOTE', name: myName, votedFor: votedPlayer });
@@ -1099,9 +1093,29 @@
     }
   }
 
+  function autoFinalizeVotes() {
+    if (gameMode === 'OFFLINE') {
+      const selected = document.querySelector('input[name="vote"]:checked');
+      renderResultsScreen(selected ? selected.value : Object.keys(gameState.players)[0]);
+    } else {
+      if (isHost) {
+        gameState.status = 'RESULTS';
+        broadcastState();
+      }
+    }
+  }
+
+  // --- RESULTS ---
   function renderResultsScreen(offlineVotedPlayer) {
+    if (votingTimerInterval) clearInterval(votingTimerInterval);
+    votingTimerInterval = null;
+
     showScreen('screen-results');
-    document.getElementById('result-movie').innerText = gameState.movie;
+    const resultMovieEl = document.getElementById('result-movie');
+    resultMovieEl.innerText = gameState.movie;
+    if (gameState.lang === 'ML') resultMovieEl.classList.add('ml-text');
+    else resultMovieEl.classList.remove('ml-text');
+
     document.getElementById('result-imposter').innerText = gameState.imposter;
 
     const verdictEl = document.getElementById('verdict-text');
@@ -1124,10 +1138,12 @@
     }
 
     if (caught) {
-      verdictEl.innerText = `🎉 സാധാരണ പ്ലെയേഴ്സ് വിജയിച്ചു! ${gameState.imposter} എന്ന ഇമ്പോസ്റ്ററെ കണ്ടെത്തി!`;
+      soundVictory();
+      verdictEl.innerText = `🎉 INNOCENTS WIN! ${gameState.imposter} was caught!`;
       verdictEl.style.color = "#74d474";
     } else {
-      verdictEl.innerText = `😈 ഇമ്പോസ്റ്റർ വിജയിച്ചു! ${gameState.imposter}-നെ ആർക്കും കണ്ടെത്താൻ കഴിഞ്ഞില്ല!`;
+      soundImposterWin();
+      verdictEl.innerText = `😈 IMPOSTER WINS! ${gameState.imposter} escaped!`;
       verdictEl.style.color = "#ff6b6b";
     }
 
